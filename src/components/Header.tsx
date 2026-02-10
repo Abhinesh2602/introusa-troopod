@@ -6,7 +6,7 @@ const Header = () => {
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 md:px-12 h-16">
         <img src={troopodLogo} alt="Troopod" className="h-7" />
         <a
-          href="mailto:hello@troopod.io"
+          href="mailto:nj@troopod.io"
           className="hidden md:inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
         >
           Tell us about your brand

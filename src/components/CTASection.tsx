@@ -22,7 +22,7 @@ const CTASection = () => {
         </p>
 
         <a
-          href="mailto:hello@troopod.io"
+          href="mailto:nj@troopod.io"
           className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-8 py-4 text-base font-medium hover:opacity-90 transition-opacity"
         >
           Tell us about your brand
