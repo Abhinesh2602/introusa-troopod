@@ -88,10 +88,12 @@ const CaseStudies = () => {
 
   useEffect(() => {
     if (hash) {
-      setTimeout(() => {
-        const el = document.querySelector(hash);
-        el?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+      const el = document.querySelector(hash);
+      if (el) {
+        el.scrollIntoView({ behavior: "instant" });
+      }
+    } else {
+      window.scrollTo(0, 0);
     }
   }, [hash]);
 
