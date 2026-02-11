@@ -64,7 +64,7 @@ const solutions: Solution[] = [
 
 const SolutionsSection = () => {
   return (
-    <section className="section-padding">
+    <section id="solutions" className="section-padding">
       <div className="max-w-6xl mx-auto space-y-12 md:space-y-16">
         {solutions.map((solution, index) => (
           <div key={index}>
@@ -72,7 +72,7 @@ const SolutionsSection = () => {
             <div className="space-y-10">
             <div className="space-y-4">
               <span className="text-primary text-sm font-medium tracking-wide uppercase">
-                Solution {index + 1}
+                TROOSOLUTION {index + 1}
               </span>
               <h3 className="text-2xl md:text-3xl lg:text-4xl font-semibold leading-tight tracking-tight bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, hsl(0 0% 95%) 0%, hsl(262 83% 58%) 100%)' }}>
                 {solution.title}
