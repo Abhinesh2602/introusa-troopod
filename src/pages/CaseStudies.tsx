@@ -14,9 +14,9 @@ const caseStudies = [
       link: { label: "Formial Labs", url: "https://formial.in/products/recurring-customer-2b" },
     },
     problem:
-      "The brand wanted to increase revenue while driving stronger adoption of its 2-month subscription model. The product page was not clearly prioritizing subscription purchases, and users lacked enough trust and clarity to commit confidently.",
+      "The brand wanted to increase revenue while driving stronger adoption of its 2-month subscription model. The product page was not clearly prioritizing subscription purchases, and users lacked enough trust and clarity to commit confidently",
     solution:
-      "Troopod with the help of its dev agent redesigned the product page with a subscription-first strategy.\n\nKey optimizations included:\n1. Positioning the 2-month subscription model as the primary and recommended option\n2. Adding trust badges, reviews, and credibility markers\n3. Introducing customer testimonials with before & after imagery\n4. Streamlining the form and checkout flow to reduce friction\n\nThe product page was rebuilt to guide users more clearly toward subscription purchase decisions.",
+      "Troopod with the help of its dev agent redesigned the product page with a subscription-first strategy\n\nKey optimizations included:\n1. Positioning the 2-month subscription model as the primary and recommended option\n2. Adding trust badges, reviews, and credibility markers\n3. Introducing customer testimonials with before & after imagery\n4. Streamlining the form and checkout flow to reduce friction\n\nThe product page was rebuilt to guide users more clearly toward subscription purchase decisions",
     showcase: {
       type: "video" as const,
       src: "/videos/case-study-3-showcase.mov",
@@ -60,20 +60,21 @@ const caseStudies = [
       link: { label: "NXTFACE", url: "https://nxtface.com/collections/face-serums/products/nxtface-3x-sph-spf-50-pa-30ml?variant=42850839199809" },
     },
     problem:
-      "The brand needed to launch CRO-optimized landing pages quickly to support ongoing marketing campaigns.\n\nInternal processes and development timelines were slowing down execution.",
+      "The brand needed to launch CRO-optimized landing pages quickly to support ongoing marketing campaigns\n\nInternal processes and development timelines were slowing down execution",
     solution:
-      "Troopod combines strategic consulting with its website development agent to build CRO-ready landing pages from scratch within a day. Each page is structured for clarity, speed, and conversion without compromising site performance.",
+      "Troopod combines strategic consulting with its website development agent to build CRO-ready landing pages from scratch within a day\n\nThe agent intelligently edits and develops UI, UX, content, and features based on real performance data and past CRO learnings ensuring every change is grounded in what has historically driven conversion uplift\n\nEach page is structured for clarity, speed, and conversion without compromising site performance",
     showcase: {
       type: "video" as const,
       src: "/videos/case-study-2-showcase.mp4",
       title: "Landing Page Showcase",
+      position: "right" as const,
       aspectRatio: "9/16" as const,
     },
     outcome: "1. Landing pages now launch within 1 day\n2. Faster campaign execution",
     metrics: [
       { value: "1 Day", label: "Time to Launch", hideArrow: true },
     ],
-    testimonial: "\"Troopod built our entire website from scratch and transformed our product pages into high-converting sales pages incredibly fast without compromising site speed. Truly professional, proactive, and results-driven.\"",
+    testimonial: "\"Troopod built our entire website from scratch and transformed our product pages into high-converting sales pages incredibly fast without compromising site speed. Truly professional, proactive, and results-driven\"",
     testimonialAuthor: {
       name: "Avantika Chaudhary",
       position: "",

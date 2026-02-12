@@ -3,19 +3,19 @@ import { Layers, Award, Zap } from "lucide-react";
 const usps = [
   {
     icon: Layers,
-    title: "End to end",
+    title: "End-to-end Ownership",
     description:
-      "Complete development\n& optimization",
+      "From strategy to deployment\nto optimization",
   },
   {
     icon: Award,
-    title: "Proven Intelligence",
+    title: "Proven Performance",
     description: "Positive results across 100+ consumer brands",
   },
   {
     icon: Zap,
     title: "AI-driven Execution",
-    description: "10× faster, secure website execution",
+    description: "10X faster execution without compromising quality",
   },
 ];
 

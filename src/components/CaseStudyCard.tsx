@@ -85,7 +85,7 @@ const CaseStudyCard = ({
   const isShowcaseRight = showcase?.position === "right";
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <div className="space-y-4">
         <span className="text-primary text-sm font-medium tracking-wide uppercase">
           TROOCASE STUDY {index + 1}
@@ -167,7 +167,7 @@ const CaseStudyCard = ({
       </div>
 
       {/* Outcome + Metrics + Testimonial (always full width) */}
-      <div className={testimonial ? "grid grid-cols-1 md:flex md:items-center md:gap-8" : ""}>
+      <div className={testimonial ? "grid grid-cols-1 md:flex md:items-center md:gap-8 -mt-2" : "-mt-2"}>
         <div className={testimonial ? "space-y-8 md:flex-1 md:min-w-0" : "space-y-8"}>
           <div>
             <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
@@ -227,7 +227,7 @@ const CaseStudyCard = ({
         </div>
 
         {testimonial && (
-          <div className="bg-card border border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 md:w-[504px] md:shrink-0">
+          <div className="bg-card border border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 md:w-[542px] md:shrink-0">
             <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
             {testimonialAuthor && (
               <div className="flex items-center gap-3 pt-2 border-t border-border">

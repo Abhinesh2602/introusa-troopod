@@ -29,14 +29,14 @@ const solutions: Solution[] = [
     impact: "2X faster website loading speed within a day",
   },
   {
-    title: "Website Development & Management, Reimagined",
+    title: "Rapid Website & Feature Development",
     problem:
       "A typical website revamp takes months, slowing down marketing momentum",
     whatWeDo:
-      "Troopod combines strategic consulting with its website development agent to revamp landing pages and websites end-to-end, from look and feel to CRO-ready execution",
+      "Troopod combines strategic consulting with its website development agent to rapidly build and revamp landing pages, websites, and growth-focused features end-to-end, from design to CRO-ready execution",
     showcase: "single-video",
     videoUrl: "/videos/solution2-demo.mp4",
-    impact: "CRO-optimized PDP launched within a day",
+    impact: "CRO-ready landing page built and deployed within 24 hrs",
   },
   {
     title: "Ad → Landing Page Personalization at Scale",
@@ -54,7 +54,7 @@ const solutions: Solution[] = [
     problem:
       "Most CRO experiments are slow and fail to deliver meaningful impact",
     whatWeDo:
-      "Troopod uses its CRO intelligence and execution agents to identify high-impact opportunities, build a clear action plan, and execute changes quickly to deliver measurable results",
+      "Troopod uses its CRO intelligence and development agents to identify high-impact opportunities, build a clear action plan, and execute changes quickly to deliver measurable results",
     showcase: "before-after-video",
     beforeImage: beforeRabitat,
     afterVideoUrl: "/videos/solution4-after.mp4",

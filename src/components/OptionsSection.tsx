@@ -1,5 +1,9 @@
 const rows = [
   {
+    label: "Ownership",
+    values: ["Changing priorities", "Project-based", "Lack of ownership"],
+  },
+  {
     label: "Website Expertise",
     values: ["Limited", "Template-driven", "Unreliable"],
   },
@@ -9,7 +13,7 @@ const rows = [
   },
   {
     label: "Costing",
-    values: ["High to maintain", "Expensive to retain", "Lack of ownership"],
+    values: ["High to maintain", "Expensive to retain", "Cheap but risky"],
   },
 ];
 

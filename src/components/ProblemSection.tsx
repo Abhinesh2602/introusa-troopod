@@ -1,4 +1,4 @@
-import { Search, Clock, Wrench } from "lucide-react";
+import { Search, Clock, Users } from "lucide-react";
 
 const problems = [
   {
@@ -9,12 +9,12 @@ const problems = [
   {
     icon: Clock,
     title: "Slow execution",
-    description: "Most changes\ntake too long",
+    description: "Even small changes\ntake weeks",
   },
   {
-    icon: Wrench,
-    title: "High effort",
-    description: "Every change is\ntime-consuming and costly",
+    icon: Users,
+    title: "High friction",
+    description: "Too many stakeholders\ninvolved",
   },
 ];
 

@@ -7,8 +7,8 @@ import homelaneLogo from "@/assets/brands/homelane.webp";
 
 const brands = [
   { name: "Colgate", logo: colgateLogo, caseStudyLink: "/case-studies#case-study-2" },
-  { name: "DaMENSCH", logo: damenschLogo, caseStudyLink: "/case-studies" },
-  { name: "Conscious Chemist", logo: consciousChemistLogo, caseStudyLink: "/case-studies" },
+  { name: "DaMENSCH", logo: damenschLogo },
+  { name: "Conscious Chemist", logo: consciousChemistLogo },
   { name: "Obvi", logo: obviLogo },
   { name: "HomeLane", logo: homelaneLogo },
 ];
