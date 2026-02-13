@@ -11,7 +11,7 @@ const HeroSection = () => {
           </p>
         </div>
         <p className="text-muted-foreground text-lg md:text-xl lg:text-2xl">
-          The best of Human expertise × AI speed
+          Engineered for marketing teams that move fast
         </p>
       </div>
     </section>

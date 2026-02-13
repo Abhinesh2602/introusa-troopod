@@ -24,7 +24,7 @@ const OptionsSection = () => {
     <section className="section-padding">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-center leading-tight tracking-tight">
-          There's no{" "}
+          There's no true{" "}
           <span className="text-gradient">full-stack website growth partner</span>{" "}
           as of today
         </h2>

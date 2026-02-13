@@ -14,6 +14,7 @@ interface Solution {
   afterImage?: string;
   afterVideoUrl?: string;
   impact: string;
+  commonTasks?: string[];
 }
 
 const solutions: Solution[] = [
@@ -22,7 +23,7 @@ const solutions: Solution[] = [
     problem:
       "Slow websites hurt conversion, and often worsen with every change",
     whatWeDo:
-      "Troopod uses its website performance agent to fix technical performance issues, continuously track the impact of every website change, and autonomously resolve performance slowdowns",
+      "Troopod uses its website performance agent to fix technical performance issues, continuously track the impact of every website change, and autonomously resolve performance slowdowns.",
     showcase: "before-after",
     beforeImage: beforeNeesh,
     afterImage: afterNeesh,
@@ -33,17 +34,35 @@ const solutions: Solution[] = [
     problem:
       "A typical website revamp takes months, slowing down marketing momentum",
     whatWeDo:
-      "Troopod combines strategic consulting with its website development agent to rapidly build and revamp landing pages, websites, and growth-focused features end-to-end, from design to CRO-ready execution",
+      "Troopod combines strategic consulting with its website development agent to rapidly build and revamp landing pages, websites, and growth-focused features end-to-end, from design to CRO-ready execution.",
     showcase: "single-video",
     videoUrl: "/videos/solution2-demo.mp4",
     impact: "CRO-ready landing page built and deployed within 24 hrs",
+  },
+  {
+    title: "End-to-End Website Management",
+    problem:
+      "Website management is fragmented across teams and vendors, slowing down execution.",
+    whatWeDo:
+      "Troopod acts as your dedicated website team, managing day-to-day website operations, coordinating releases, and implementing changes quickly using its AI-powered development agents.\n\nFrom small content updates to layout refinements and offer changes, every request is executed with speed, structure, and performance in mind.",
+    showcase: "single-video",
+    videoUrl: "/videos/solution3-showcase.mp4",
+    impact:
+      "Website updates executed at the speed of an in-house tech team without the overhead",
+    commonTasks: [
+      "Text and copy updates",
+      "Banner and offer changes",
+      "Layout refinements (spacing, padding, alignment)",
+      "Icon and asset updates",
+      "CTA optimizations",
+    ],
   },
   {
     title: "Ad → Landing Page Personalization at Scale",
     problem:
       "Hundreds of ad variations drive traffic to generic landing pages, leading to low ROI",
     whatWeDo:
-      "Troopod uses its personalization agent to automatically create ad-specific landing pages at scale, turning each ad into a highly relevant landing experience in under two minutes",
+      "Troopod uses its personalization agent to automatically create ad-specific landing pages at scale, turning each ad into a highly relevant landing experience in under two minutes.",
     showcase: "video",
     videoUrl: "https://www.youtube.com/embed/8OVBb2CJuZg",
     impact:
@@ -54,7 +73,7 @@ const solutions: Solution[] = [
     problem:
       "Most CRO experiments are slow and fail to deliver meaningful impact",
     whatWeDo:
-      "Troopod uses its CRO intelligence and development agents to identify high-impact opportunities, build a clear action plan, and execute changes quickly to deliver measurable results",
+      "Troopod uses its CRO intelligence and development agents to identify high-impact opportunities, build a clear action plan, and execute changes quickly to deliver measurable results.",
     showcase: "before-after-video",
     beforeImage: beforeRabitat,
     afterVideoUrl: "/videos/solution4-after.mp4",
@@ -193,26 +212,57 @@ const SolutionsSection = () => {
                   <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
                     What Troopod does
                   </h4>
-                  <p className="text-secondary-foreground leading-relaxed">
-                    {solution.whatWeDo}
-                  </p>
-                </div>
-                <div>
-                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
-                    Agent Showcase
-                  </h4>
-                </div>
-                <div className="max-w-[35%]">
-                  <div className="rounded-lg overflow-hidden border border-border aspect-[9/16]">
-                    <video
-                      src={solution.videoUrl}
-                      title={solution.title}
-                      className="w-full h-full object-cover"
-                      controls
-                      playsInline
-                    />
+                  <div className="text-secondary-foreground leading-relaxed space-y-3">
+                    {solution.whatWeDo.split('\n\n').map((paragraph, i) => (
+                      <p key={i}>{paragraph}</p>
+                    ))}
                   </div>
                 </div>
+                {solution.commonTasks && (
+                  <div>
+                    <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
+                      Common Tasks
+                    </h4>
+                    <ul className="space-y-2">
+                      {solution.commonTasks.map((task, i) => (
+                        <li key={i} className="text-secondary-foreground leading-relaxed flex items-start gap-2">
+                          <span className="text-primary mt-1.5 text-xs">•</span>
+                          {task}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <div>
+                  <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
+                    {solution.commonTasks ? "Work Showcase" : "Agent Showcase"}
+                  </h4>
+                </div>
+                {solution.commonTasks ? (
+                  <div className="w-full">
+                    <div className="rounded-lg overflow-hidden border border-border aspect-[1920/906]">
+                      <video
+                        src={solution.videoUrl}
+                        title={solution.title}
+                        className="w-full h-full object-cover"
+                        controls
+                        playsInline
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="max-w-[35%]">
+                    <div className="rounded-lg overflow-hidden border border-border aspect-[9/16]">
+                      <video
+                        src={solution.videoUrl}
+                        title={solution.title}
+                        className="w-full h-full object-cover"
+                        controls
+                        playsInline
+                      />
+                    </div>
+                  </div>
+                )}
                 <div>
                   <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
                     Impact

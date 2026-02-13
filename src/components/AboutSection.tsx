@@ -6,10 +6,10 @@ import bigcommerceWhite from "@/assets/platforms/bigcommerce-white.png";
 import shopifyPlusIcon from "@/assets/platforms/shopify-plus-icon.png";
 
 const platformLogos = [
-  { name: "BigCommerce", logo: bigcommerceWhite, height: 36, noFilter: false, offsetY: 0 },
-  { name: "Magento", logo: magentoWhite, height: 36, noFilter: false, offsetY: 2 },
   { name: "Shopify", logo: shopifyPlusWhite, height: 36, noFilter: true },
   { name: "Shopify Plus", logo: shopifyPlusIcon, height: 36, noFilter: false },
+  { name: "BigCommerce", logo: bigcommerceWhite, height: 36, noFilter: false, offsetY: 0 },
+  { name: "Magento", logo: magentoWhite, height: 36, noFilter: false, offsetY: 2 },
   { name: "WooCommerce", logo: woocommerceWhite, height: 184, noFilter: false, offsetY: 4 },
 ];
 
