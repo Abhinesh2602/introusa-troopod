@@ -112,7 +112,7 @@ const CaseStudies = () => {
               </p>
             </div>
             <p className="text-muted-foreground text-lg md:text-xl lg:text-2xl">
-              TrooCase Studies in Beauty and Personal Care
+              TrooCase Studies
             </p>
           </div>
         </section>
