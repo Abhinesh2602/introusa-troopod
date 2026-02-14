@@ -101,7 +101,7 @@ const caseStudies = [
       position: "right" as const,
       aspectRatio: "9/16" as const,
     },
-    outcome: "1. Product landing page built and deployed in a few hours\n2. Improved engagement across campaign traffic",
+    outcome: "1. Product landing page built and deployed in a few hours \n2. Improved engagement across campaign traffic",
     metrics: [
       { value: "30%", label: "Bounce Rate", arrowDown: true },
       { value: "63%", label: "Session Time" }

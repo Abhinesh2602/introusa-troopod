@@ -1,0 +1,90 @@
+.proposal-silhouette {
+  --background: 240 33% 6%;
+  --foreground: 0 0% 95%;
+
+  --card: 240 30% 9%;
+  --card-foreground: 0 0% 95%;
+
+  --popover: 240 30% 9%;
+  --popover-foreground: 0 0% 95%;
+
+  --primary: 267 80% 60%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 260 40% 16%;
+  --secondary-foreground: 0 0% 95%;
+
+  --muted: 240 20% 14%;
+  --muted-foreground: 240 10% 60%;
+
+  --accent: 267 80% 60%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 260 30% 18%;
+  --input: 260 30% 18%;
+  --ring: 267 80% 60%;
+
+  --radius: 0.75rem;
+
+  --sidebar-background: 240 33% 6%;
+  --sidebar-foreground: 0 0% 95%;
+  --sidebar-primary: 267 80% 60%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 260 40% 16%;
+  --sidebar-accent-foreground: 0 0% 95%;
+  --sidebar-border: 260 30% 18%;
+  --sidebar-ring: 267 80% 60%;
+}
+
+.proposal-silhouette .glow-purple {
+  box-shadow: 0 0 30px hsl(267 80% 60% / 0.3), 0 0 60px hsl(267 80% 60% / 0.1);
+}
+
+.proposal-silhouette .glow-purple-sm {
+  box-shadow: 0 0 15px hsl(267 80% 60% / 0.2);
+}
+
+.proposal-silhouette .text-gradient {
+  background: linear-gradient(135deg, hsl(267, 80%, 70%), hsl(267, 80%, 50%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.proposal-silhouette .border-glow {
+  border-color: hsl(267 80% 60% / 0.3);
+}
+
+.proposal-silhouette .bg-grid {
+  background-image:
+    linear-gradient(hsl(267 80% 60% / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(267 80% 60% / 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+@media print {
+  .proposal-silhouette {
+    scroll-behavior: auto;
+  }
+
+  .proposal-silhouette * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .proposal-silhouette .slide-section {
+    break-after: page;
+    page-break-after: always;
+    min-height: 100vh;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .proposal-silhouette .slide-section:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
