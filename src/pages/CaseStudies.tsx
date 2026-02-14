@@ -5,6 +5,8 @@ import CaseStudyCard from "@/components/CaseStudyCard";
 import troopodLogo from "@/assets/troopod-logo.png";
 import avantikaPhoto from "@/assets/team/avantika.jpeg";
 import nxtfaceLogo from "@/assets/brands/nxtface.png";
+import soumyaphoto from "@/assets/team/soumya.jpeg";
+import happilogo from "@/assets/team/happi logo.avif";
 
 const caseStudies = [
   {
@@ -80,6 +82,36 @@ const caseStudies = [
       position: "",
       photo: avantikaPhoto,
       companyLogo: nxtfaceLogo,
+    },
+  },
+  {
+    title: "How a $200K per month DTC brand shipped a high impact product page in hours",
+    aboutBrand: {
+      text: "{HAPPI PLANET} is a fast growing DTC home care brand building eco friendly, plant based cleaning products for modern Indian homes.",
+      link: { label: "HAPPI PLANET", url: "https://www.happi-planet.com/products/tap-cleaner-lime-scale-remover" },
+    },
+    problem:
+      "The founder needed a dedicated product landing page built fast to support ongoing performance campaigns. Their existing product structure was not built for campaign specific traffic. Development timelines were slow and internal bandwidth was limited. Speed and execution were the priority.",
+    solution:
+      "Troopod deployed its in house development agent to design and build a complete product landing page within a few hours.\n\nThe team handled the complete page structure from scratch including a clean and scalable frontend build, an optimized mobile first layout, smart content hierarchy, fast loading performance, and seamless integration with the existing stack.\n\nThe page was developed, tested and pushed live the same day.",
+    showcase: {
+      type: "video" as const,
+      src: "/videos/case-study-4-showcase.mov",
+      title: "Landing Page Showcase",
+      position: "right" as const,
+      aspectRatio: "9/16" as const,
+    },
+    outcome: "1. Product landing page built and deployed in a few hours\n2. Improved engagement across campaign traffic",
+    metrics: [
+      { value: "30%", label: "Bounce Rate", arrowDown: true },
+      { value: "63%", label: "Session Time" }
+    ],
+    testimonial: "\"I can confidently say working with Troopod is a great experience. They manage our website end to end, handle content updates, build high converting landing pages, and help us improve our CRO. Their team is responsive, reliable, and always available for support. We are very happy with the results and highly recommend them.\"",
+    testimonialAuthor: {
+      name: "Soumya Sahoo",
+      position: "",
+      photo: soumyaphoto,
+      companyLogo: happilogo,
     },
   },
 ];
