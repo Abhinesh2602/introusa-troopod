@@ -18,12 +18,12 @@ import logoPlum from "@/assets/founderslander/logos/plum.png";
 import logoSugar from "@/assets/founderslander/logos/sugar.png";
 
 // Testimonial images
-import imgFinalBoss from "@/assets/founderslander/testimonials/final-boss-sour.jpg";
-import imgKreo from "@/assets/founderslander/testimonials/kreo.jpg";
-import imgFluency from "@/assets/founderslander/testimonials/fluency.jpg";
-import imgBombay from "@/assets/founderslander/testimonials/bombay-shaving.jpg";
-import imgRabitat from "@/assets/founderslander/testimonials/rabitat.jpg";
-import imgWiselife from "@/assets/founderslander/testimonials/wiselife.jpg";
+import imgFinalBoss from "@/assets/founderslander/testimonials/final-boss-sour.png";
+import imgKreo from "@/assets/founderslander/testimonials/kreo.png";
+import imgFluency from "@/assets/founderslander/testimonials/fluency.png";
+import imgBombay from "@/assets/founderslander/testimonials/bombay-shaving.png";
+import imgRabitat from "@/assets/founderslander/testimonials/rabitat.png";
+import imgWiselife from "@/assets/founderslander/testimonials/wiselife.png";
 import troopodLogo from "@/assets/troopod-logo.png";
 
 const trustLogos = [
