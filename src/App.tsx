@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import CaseStudies from "./pages/CaseStudies";
 import FounderV3 from "./pages/founderslander/FounderV3";
+import FounderslanderThankYou from "./pages/founderslander/FounderslanderThankYou";
 import NotFound from "./pages/NotFound";
 import ProposalPage from "./proposals/ProposalPage";
 
@@ -21,6 +22,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/founderslander" element={<FounderV3 />} />
+          <Route path="/founderslander/thankyou" element={<FounderslanderThankYou />} />
           <Route path="/proposal/:proposalSlug" element={<ProposalPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

@@ -1,6 +1,8 @@
 import { ArrowRight, TrendingDown, BarChart3, IndianRupee, MessageSquare, Target, Zap, Clock, Rocket, ShieldCheck, CheckCircle2, ChevronDown, TrendingUp } from "lucide-react";
 import { useEffect, useState, type HTMLAttributes } from "react";
+import { useNavigate } from "react-router-dom";
 import "./founderslander.css";
+import { trackMetaPageView } from "@/lib/metaPixel";
 
 // Brand logos
 import logoBombay from "@/assets/founderslander/logos/bombay-shaving-co.png";
@@ -293,11 +295,15 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
 };
 
 const FounderV3 = () => {
+  const navigate = useNavigate();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState<LeadFormData>(initialLeadForm);
   const [formError, setFormError] = useState("");
+
+  useEffect(() => {
+    trackMetaPageView();
+  }, []);
 
   useEffect(() => {
     if (!isFormOpen) return;
@@ -313,7 +319,6 @@ const FounderV3 = () => {
     if (isSubmitting) return;
     setIsFormOpen(false);
     setFormError("");
-    setIsSubmitted(false);
   };
 
   const updateField = (field: keyof LeadFormData, value: string) => {
@@ -373,8 +378,8 @@ const FounderV3 = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      setIsSubmitted(true);
       setFormData(initialLeadForm);
+      navigate("/founderslander/thankyou");
     } catch {
       setFormError("We could not submit your details. Please try again.");
     } finally {
@@ -924,7 +929,6 @@ const FounderV3 = () => {
               </div>
 
               {formError && <p className="text-xs text-destructive">{formError}</p>}
-              {isSubmitted && <p className="text-xs text-success">Submitted successfully. Our team will reach out soon.</p>}
 
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                 <button
