@@ -19,9 +19,9 @@ import logoCred from "@/assets/founderslander/logos/cred.png";
 import logoEatfit from "@/assets/founderslander/logos/eatfit.png";
 import logoRebelFoods from "@/assets/founderslander/logos/rebel food.png";
 import logoBeenext from "@/assets/founderslander/logos/beenext.png";
-import logoAmazon from "@/assets/founderslander/logos/amazon.webp";
+import logoAmazon from "@/assets/founderslander/logos/amazon.png";
 import logoShopify from "@/assets/founderslander/logos/shopify.png";
-import logoFlipkart from "@/assets/founderslander/logos/flipkart.jpg";
+import logoFlipkart from "@/assets/founderslander/logos/flipkart.png";
 // import logoSanfe from "@/assets/founderslander/logos/sanfe.png";
 // import logoPlum from "@/assets/founderslander/logos/plum.png";
 // import logoSugar from "@/assets/founderslander/logos/sugar.png";
@@ -61,7 +61,7 @@ const largerTrustLogos = new Set([
 ]);
 
 const painPoints = [
-  { icon: TrendingDown, text: "Ad spend increasing" },
+  { icon: TrendingUp, text: "Ad spend increasing" },
   { icon: BarChart3, text: "ROAS going up and down" },
   { icon: IndianRupee, text: "Revenue stuck at ₹20–40L per month" },
   { icon: MessageSquare, text: 'Agencies saying "ads are working"' },
@@ -72,7 +72,7 @@ const services = [
   { icon: BarChart3, title: "Drop-off analysis", desc: "Find where people leave without purchasing" },
   { icon: Target, title: "Product page optimization", desc: "Improve product pages so more visitors become buyers" },
   { icon: Rocket, title: "Campaign landing pages", desc: "Launch campaign-specific landing pages within 1 day" },
-  { icon: TrendingDown, title: "Continuous improvement", desc: "Keep improving your website every week" },
+  { icon: TrendingUp, title: "Continuous improvement", desc: "Keep improving your website every week" },
 ];
 
 const results = [
@@ -105,7 +105,7 @@ const caseStudies = [
     brand: "Bombay Shaving Co",
     logo: logoBombay,
     problem: "Low conversion rates across SKUs",
-    fix: "End-to-end ownership of product pages",
+    fix: "End-to-end ownership of product pages and complete website",
     result: "2X CVR",
     resultDetail: "in 1 month",
     accent: "from-amber-500/20 to-yellow-600/5",
@@ -280,7 +280,7 @@ const FAQItem = ({ q, a }: { q: string; a: string }) => {
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between p-5 text-left hover:bg-secondary/50 transition-colors"
       >
-        <span className="font-display font-bold text-sm sm:text-base text-foreground">"{q}"</span>
+        <span className="font-display font-bold text-sm sm:text-base text-foreground">{q}</span>
         <ChevronDown className={`w-5 h-5 text-muted-foreground shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
@@ -439,22 +439,22 @@ const FounderV3 = () => {
               </p>
 
               {/* Scrolling Trust logos */}
-              <div className="mt-14 lg:mt-16">
-                <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-5">
+              <div className="mt-14 lg:mt-[4.4rem]">
+                <p className="text-[11px] lg:text-xs text-muted-foreground uppercase tracking-widest mb-5 lg:mb-6">
                   Trusted by teams across
                 </p>
-                <div className="overflow-hidden relative">
-                  <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-                  <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-                  <div className="flex gap-4 animate-logo-scroll w-max">
+                <div className="overflow-hidden relative lg:w-screen lg:left-1/2 lg:-translate-x-1/2 lg:px-6">
+                  <div className="absolute left-0 top-0 bottom-0 w-16 lg:w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+                  <div className="absolute right-0 top-0 bottom-0 w-16 lg:w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+                  <div className="flex gap-4 lg:gap-6 animate-logo-scroll w-max">
                     {marqueeTrustLogos.map((b, i) => (
-                      <div key={i} className="shrink-0 px-4 py-2.5 rounded-lg bg-white/95 border border-white/20 shadow-sm flex items-center justify-center h-[48px] min-w-[100px]">
+                      <div key={i} className="shrink-0 px-4 py-2.5 lg:px-[18px] lg:py-3 rounded-lg bg-white/95 border border-white/20 shadow-sm flex items-center justify-center h-[48px] lg:h-[53px] min-w-[100px] lg:min-w-[110px]">
                         <img
                           src={b.logo}
                           alt={b.name}
                           loading={i < trustLogos.length ? "eager" : "lazy"}
                           decoding="async"
-                          className={`w-auto object-contain ${b.name === "Kreo" ? "h-14 max-w-[180px]" : largerTrustLogos.has(b.name) ? "h-8 max-w-[100px]" : "h-7 max-w-[90px]"}`}
+                          className={`w-auto object-contain ${b.name === "Kreo" ? "h-14 lg:h-[62px] max-w-[180px] lg:max-w-[198px]" : largerTrustLogos.has(b.name) ? "h-8 lg:h-[35px] max-w-[100px] lg:max-w-[110px]" : "h-7 lg:h-[31px] max-w-[90px] lg:max-w-[99px]"}`}
                         />
                       </div>
                     ))}
@@ -525,7 +525,7 @@ const FounderV3 = () => {
                 <span className="gradient-purple-text">turn more visitors into buyers:</span>
               </h2>
               <p className="text-muted-foreground text-center mb-12 lg:mb-14 text-sm lg:text-base">
-                From strategy to execution to improvement — we own the entire process.
+                From strategy to execution to improvement, we own the entire process.
               </p>
 
               <div className="grid sm:grid-cols-2 gap-5 lg:gap-6 mb-10 lg:mb-12">
@@ -566,7 +566,7 @@ const FounderV3 = () => {
                 Results within <span className="gradient-purple-text">45 days</span>
               </h2>
               <p className="text-muted-foreground text-center mb-12 lg:mb-14 text-sm lg:text-base">
-                We focus on measurable revenue growth — not vanity metrics.
+                We focus on measurable revenue growth not vanity metrics.
               </p>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 mb-16 lg:mb-20">
@@ -603,14 +603,14 @@ const FounderV3 = () => {
                     >
                       <div className={`h-1.5 bg-gradient-to-r ${c.accent}`} />
                       <div className="p-5 lg:p-6">
-                        <div className="flex items-center gap-2 mb-3">
+                        <div className="flex h-10 items-center gap-2 mb-3">
                           <TrendingUp className="w-4 h-4 text-success" />
                           <img
                             src={c.logo}
                             alt={c.brand}
                             loading="lazy"
                             decoding="async"
-                            className={`w-auto object-contain ${c.brand === "Kreo" ? "h-10 max-w-[250px]" : c.brand === "Bombay Shaving Co" ? "h-8 max-w-[145px]" : "h-6 max-w-[120px]"}`}
+                            className={`w-auto object-contain ${c.brand === "Kreo" ? "h-20 max-w-[500px]" : c.brand === "Bombay Shaving Co" ? "h-8 max-w-[145px]" : "h-6 max-w-[120px]"}`}
                           />
                         </div>
                         <div className="space-y-2 mb-4">
@@ -638,9 +638,9 @@ const FounderV3 = () => {
                 <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold mb-8 lg:mb-10 text-center">
                   What Brands <span className="gradient-purple-text">Say</span>
                 </h3>
-                <div className="overflow-hidden relative">
-                  <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-card/80 to-transparent z-10 pointer-events-none" />
-                  <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-card/80 to-transparent z-10 pointer-events-none" />
+                <div className="overflow-hidden relative lg:w-screen lg:left-1/2 lg:-translate-x-1/2 lg:px-6">
+                  <div className="absolute left-0 top-0 bottom-0 w-16 lg:w-24 bg-gradient-to-r from-card/80 to-transparent z-10 pointer-events-none" />
+                  <div className="absolute right-0 top-0 bottom-0 w-16 lg:w-24 bg-gradient-to-l from-card/80 to-transparent z-10 pointer-events-none" />
                   <div className="flex gap-5 animate-logo-scroll w-max">
                     {marqueeTestimonials.map((t, i) => (
                       <div
@@ -669,21 +669,21 @@ const FounderV3 = () => {
 
               {/* Investors / Backed By */}
               <div className="text-center">
-                <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold mb-6">
+                <h3 className="font-display text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-6 lg:mb-8">
                   Backed by <span className="gradient-purple-text">industry leaders</span>
                 </h3>
-                <div className="overflow-hidden relative">
-                  <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-card/80 to-transparent z-10 pointer-events-none" />
-                  <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-card/80 to-transparent z-10 pointer-events-none" />
-                  <div className="flex gap-4 animate-logo-scroll w-max">
+                <div className="overflow-hidden relative lg:w-screen lg:left-1/2 lg:-translate-x-1/2 lg:px-6">
+                  <div className="absolute left-0 top-0 bottom-0 w-16 lg:w-24 bg-gradient-to-r from-card/80 to-transparent z-10 pointer-events-none" />
+                  <div className="absolute right-0 top-0 bottom-0 w-16 lg:w-24 bg-gradient-to-l from-card/80 to-transparent z-10 pointer-events-none" />
+                  <div className="flex gap-4 lg:gap-6 animate-logo-scroll w-max">
                     {marqueeBackedByLogos.map((b, i) => (
-                      <div key={i} className="shrink-0 px-4 py-2.5 rounded-lg bg-white/95 border border-white/20 shadow-sm flex items-center justify-center h-[48px] min-w-[100px]">
+                      <div key={i} className="shrink-0 px-4 py-2.5 lg:px-[18px] lg:py-3 rounded-lg bg-white/95 border border-white/20 shadow-sm flex items-center justify-center h-[48px] lg:h-[53px] min-w-[100px] lg:min-w-[110px]">
                         <img
                           src={b.logo}
                           alt={b.name}
                           loading="lazy"
                           decoding="async"
-                          className="h-7 w-auto object-contain max-w-[100px]"
+                          className={`w-auto object-contain ${b.name === "Amazon" ? "h-8 lg:h-[35px] max-w-[120px] lg:max-w-[132px]" : "h-7 lg:h-[31px] max-w-[100px] lg:max-w-[110px]"}`}
                         />
                       </div>
                     ))}
