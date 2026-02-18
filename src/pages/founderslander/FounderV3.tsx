@@ -3,16 +3,25 @@ import { useEffect, useState, type HTMLAttributes } from "react";
 import "./founderslander.css";
 
 // Brand logos
-import logoBombay from "@/assets/founderslander/logos/bombay-shaving-new.avif";
+import logoBombay from "@/assets/founderslander/logos/bombay-shaving-co.png";
 import logoDamensch from "@/assets/founderslander/logos/damensch-new.png";
 import logoHomelane from "@/assets/founderslander/logos/homelane.png";
 import logoProtouch from "@/assets/founderslander/logos/protouch.png";
 import logoColgate from "@/assets/founderslander/logos/colgate.png";
 import logoNaturals from "@/assets/founderslander/logos/naturals-salon.avif";
+import logoNaturalsNew from "@/assets/founderslander/logos/naturals.png";
 import logoConscious from "@/assets/founderslander/logos/conscious-chemist.png";
-import logoHappi from "@/assets/founderslander/logos/happi-planet.avif";
+import logoHappi from "@/assets/founderslander/logos/happi-planet.png";
 import logoWiselife from "@/assets/founderslander/logos/wiselife-new.avif";
 import logoKreo from "@/assets/founderslander/logos/kreo.png";
+import logoRazorpay from "@/assets/founderslander/logos/razorpay.png";
+import logoCred from "@/assets/founderslander/logos/cred.png";
+import logoEatfit from "@/assets/founderslander/logos/eatfit.png";
+import logoRebelFoods from "@/assets/founderslander/logos/rebel food.png";
+import logoBeenext from "@/assets/founderslander/logos/beenext.png";
+import logoAmazon from "@/assets/founderslander/logos/amazon.webp";
+import logoShopify from "@/assets/founderslander/logos/shopify.png";
+import logoFlipkart from "@/assets/founderslander/logos/flipkart.jpg";
 // import logoSanfe from "@/assets/founderslander/logos/sanfe.png";
 // import logoPlum from "@/assets/founderslander/logos/plum.png";
 // import logoSugar from "@/assets/founderslander/logos/sugar.png";
@@ -30,6 +39,7 @@ const trustLogos = [
   { name: "Colgate", logo: logoColgate },
   { name: "Bombay Shaving Co", logo: logoBombay },
   { name: "Naturals Salon", logo: logoNaturals },
+  { name: "Naturals", logo: logoNaturalsNew },
   { name: "DaMENSCH", logo: logoDamensch },
   { name: "HomeLane", logo: logoHomelane },
   { name: "Conscious Chemist", logo: logoConscious },
@@ -43,7 +53,6 @@ const marqueeTrustLogos = [...trustLogos, ...trustLogos, ...trustLogos];
 
 const largerTrustLogos = new Set([
   "Protouch",
-  "Kreo",
   "Sanfe",
   "Plum",
   "Sugar Cosmetics",
@@ -95,7 +104,6 @@ const caseStudies = [
   {
     brand: "Bombay Shaving Co",
     logo: logoBombay,
-    logoOnWhite: true,
     problem: "Low conversion rates across SKUs",
     fix: "End-to-end ownership of product pages",
     result: "2X CVR",
@@ -151,11 +159,20 @@ const testimonials = [
 
 const marqueeTestimonials = [...testimonials, ...testimonials];
 
-const investors = [
-  "Beenext",
-  "Colgate",
-  "Homelane",
+const backedByLogos = [
+  { name: "Razorpay", logo: logoRazorpay },
+  { name: "CRED", logo: logoCred },
+  { name: "Eatfit", logo: logoEatfit },
+  { name: "rebel foods", logo: logoRebelFoods },
+  { name: "Beenext", logo: logoBeenext },
+  { name: "HomeLane", logo: logoHomelane },
+  { name: "Colgate", logo: logoColgate },
+  { name: "Amazon", logo: logoAmazon },
+  { name: "Shopify", logo: logoShopify },
+  { name: "Flipkart", logo: logoFlipkart },
 ];
+
+const marqueeBackedByLogos = [...backedByLogos, ...backedByLogos, ...backedByLogos];
 
 const whyUs = [
   { icon: Zap, title: "Speed", desc: "Most brands wait weeks to update pages. We move in days." },
@@ -384,35 +401,35 @@ const FounderV3 = () => {
         {/* ═══════════════════════════════════════════════ */}
         {/* HERO */}
         {/* ═══════════════════════════════════════════════ */}
-        <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <section className="relative min-h-screen flex items-center pt-20 lg:pt-24 overflow-hidden">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-15 blur-[120px] bg-primary pointer-events-none" />
 
-          <div className="container mx-auto px-4 relative z-10 text-center max-w-3xl">
+          <div className="container mx-auto px-4 relative z-10 text-center max-w-3xl lg:max-w-5xl">
             <motion.div initial="hidden" animate="visible" variants={sectionVariants}>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8">
                 <span className="text-xs font-medium text-primary">For Shopify D2C brands spending ₹5L+ on Meta</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.15] tracking-tight mb-6">
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-6xl font-extrabold leading-[1.15] tracking-tight mb-6 lg:mb-8">
                 Spending ₹5L–₹25L per month on Meta?
-                <span className="block mt-3 text-xl sm:text-2xl lg:text-3xl font-bold text-muted-foreground">
+                <span className="block mt-3 text-xl sm:text-2xl lg:text-4xl font-bold text-muted-foreground">
                   But sales still aren't growing the way you expected?
                 </span>
               </h1>
 
-              <p className="text-lg text-secondary-foreground/80 mb-2 max-w-xl mx-auto">
+              <p className="text-lg lg:text-xl text-secondary-foreground/80 mb-2 max-w-xl lg:max-w-2xl mx-auto">
                 If people are visiting your website
               </p>
-              <p className="text-lg font-semibold text-foreground mb-2 max-w-xl mx-auto">
+              <p className="text-lg lg:text-xl font-semibold text-foreground mb-2 max-w-xl lg:max-w-2xl mx-auto">
                 but not buying enough…
               </p>
-              <p className="text-base text-destructive font-medium mb-6 max-w-lg mx-auto">
+              <p className="text-base lg:text-lg text-destructive font-medium mb-6 lg:mb-8 max-w-lg lg:max-w-2xl mx-auto">
                 your website might be the reason.
               </p>
 
-              <div className="p-4 rounded-xl bg-secondary/50 border border-border mb-8 max-w-md mx-auto">
-                <p className="text-sm text-muted-foreground">You don't need more traffic.</p>
-                <p className="text-sm font-semibold text-foreground mt-1">You need more buyers from the same traffic.</p>
+              <div className="p-4 lg:p-5 rounded-xl bg-secondary/50 border border-border mb-8 lg:mb-10 max-w-md lg:max-w-xl mx-auto">
+                <p className="text-sm lg:text-base text-muted-foreground">You don't need more traffic.</p>
+                <p className="text-sm lg:text-base font-semibold text-foreground mt-1">You need more buyers from the same traffic.</p>
               </div>
 
               <CTAButton onClick={openLeadForm} />
@@ -422,7 +439,7 @@ const FounderV3 = () => {
               </p>
 
               {/* Scrolling Trust logos */}
-              <div className="mt-14">
+              <div className="mt-14 lg:mt-16">
                 <p className="text-[11px] text-muted-foreground uppercase tracking-widest mb-5">
                   Trusted by teams across
                 </p>
@@ -437,7 +454,7 @@ const FounderV3 = () => {
                           alt={b.name}
                           loading={i < trustLogos.length ? "eager" : "lazy"}
                           decoding="async"
-                          className={`w-auto object-contain ${largerTrustLogos.has(b.name) ? "h-8 max-w-[100px]" : "h-7 max-w-[90px]"}`}
+                          className={`w-auto object-contain ${b.name === "Kreo" ? "h-14 max-w-[180px]" : largerTrustLogos.has(b.name) ? "h-8 max-w-[100px]" : "h-7 max-w-[90px]"}`}
                         />
                       </div>
                     ))}
@@ -451,16 +468,16 @@ const FounderV3 = () => {
         {/* ═══════════════════════════════════════════════ */}
         {/* SECTION 2 – THE REAL ISSUE */}
         {/* ═══════════════════════════════════════════════ */}
-        <section className="py-20 bg-card/50 border-y border-border relative overflow-hidden">
+        <section className="py-20 lg:py-24 bg-card/50 border-y border-border relative overflow-hidden">
           <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full opacity-10 blur-[100px] bg-destructive pointer-events-none" />
 
-          <div className="container mx-auto px-4 relative z-10 max-w-2xl">
+          <div className="container mx-auto px-4 relative z-10 max-w-2xl lg:max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={sectionVariants}>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-10 text-center">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-10 lg:mb-12 text-center">
                 If this <span className="gradient-purple-text">sounds like you:</span>
               </h2>
 
-              <div className="space-y-4 mb-10">
+              <div className="space-y-4 lg:space-y-5 mb-10 lg:mb-12">
                 {painPoints.map((p, i) => (
                   <motion.div
                     key={i}
@@ -468,12 +485,12 @@ const FounderV3 = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.08 }}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-destructive/30 transition-colors"
+                    className="flex items-center gap-4 lg:gap-5 p-4 lg:p-5 rounded-xl bg-card border border-border hover:border-destructive/30 transition-colors"
                   >
                     <div className="p-2 rounded-lg bg-destructive/10 shrink-0">
                       <p.icon className="w-4 h-4 text-destructive" />
                     </div>
-                    <span className="text-sm font-medium text-foreground">{p.text}</span>
+                    <span className="text-sm lg:text-base font-medium text-foreground">{p.text}</span>
                   </motion.div>
                 ))}
               </div>
@@ -482,12 +499,12 @@ const FounderV3 = () => {
                 <p className="text-base text-muted-foreground">
                   You're likely <span className="text-destructive font-semibold">losing sales on your website.</span>
                 </p>
-                <div className="p-5 rounded-xl bg-secondary/50 border border-border">
-                  <p className="text-sm text-secondary-foreground/80 leading-relaxed">
+                <div className="p-5 lg:p-6 rounded-xl bg-secondary/50 border border-border">
+                  <p className="text-sm lg:text-base text-secondary-foreground/80 leading-relaxed">
                     If 1,000 people visit your site and only 10 buy, even a <span className="text-primary font-semibold">small increase in buyers</span> can mean lakhs in extra revenue.
                   </p>
                 </div>
-                <p className="font-display text-lg font-bold text-foreground">
+                <p className="font-display text-lg lg:text-xl font-bold text-foreground">
                   You don't need more ads. You need more sales from the same traffic.
                 </p>
               </div>
@@ -498,20 +515,20 @@ const FounderV3 = () => {
         {/* ═══════════════════════════════════════════════ */}
         {/* SECTION 3 – WHAT WE DO */}
         {/* ═══════════════════════════════════════════════ */}
-        <section className="py-20 relative overflow-hidden">
+        <section className="py-20 lg:py-24 relative overflow-hidden">
           <div className="absolute top-1/2 left-0 w-[500px] h-[500px] rounded-full opacity-10 blur-[100px] bg-primary pointer-events-none" />
 
-          <div className="container mx-auto px-4 relative z-10 max-w-3xl">
+          <div className="container mx-auto px-4 relative z-10 max-w-3xl lg:max-w-5xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={sectionVariants}>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-4 text-center">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-4 lg:mb-5 text-center">
                 We help Shopify D2C brands{" "}
                 <span className="gradient-purple-text">turn more visitors into buyers:</span>
               </h2>
-              <p className="text-muted-foreground text-center mb-12 text-sm">
+              <p className="text-muted-foreground text-center mb-12 lg:mb-14 text-sm lg:text-base">
                 From strategy to execution to improvement — we own the entire process.
               </p>
 
-              <div className="grid sm:grid-cols-2 gap-5 mb-10">
+              <div className="grid sm:grid-cols-2 gap-5 lg:gap-6 mb-10 lg:mb-12">
                 {services.map((s, i) => (
                   <motion.div
                     key={i}
@@ -519,13 +536,13 @@ const FounderV3 = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-all group"
+                    className="p-6 lg:p-7 rounded-xl bg-card border border-border hover:border-primary/30 transition-all group"
                   >
                     <div className="p-2.5 rounded-lg bg-primary/10 w-fit mb-4 group-hover:bg-primary/20 transition-colors">
                       <s.icon className="w-5 h-5 text-primary" />
                     </div>
-                    <h3 className="font-display font-bold text-sm mb-2 text-foreground">{s.title}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
+                    <h3 className="font-display font-bold text-sm lg:text-base mb-2 text-foreground">{s.title}</h3>
+                    <p className="text-xs lg:text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
                   </motion.div>
                 ))}
               </div>
@@ -542,17 +559,17 @@ const FounderV3 = () => {
         {/* ═══════════════════════════════════════════════ */}
         {/* SECTION 4 – REAL RESULTS */}
         {/* ═══════════════════════════════════════════════ */}
-        <section className="py-20 bg-card/50 border-y border-border relative overflow-hidden">
-          <div className="container mx-auto px-4 relative z-10 max-w-3xl">
+        <section className="py-20 lg:py-24 bg-card/50 border-y border-border relative overflow-hidden">
+          <div className="container mx-auto px-4 relative z-10 max-w-3xl lg:max-w-6xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={sectionVariants}>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-3 text-center">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-3 lg:mb-4 text-center">
                 Results within <span className="gradient-purple-text">45 days</span>
               </h2>
-              <p className="text-muted-foreground text-center mb-12 text-sm">
+              <p className="text-muted-foreground text-center mb-12 lg:mb-14 text-sm lg:text-base">
                 We focus on measurable revenue growth — not vanity metrics.
               </p>
 
-              <div className="grid sm:grid-cols-2 gap-5 mb-16">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 mb-16 lg:mb-20">
                 {results.map((r, i) => (
                   <motion.div
                     key={i}
@@ -560,21 +577,21 @@ const FounderV3 = () => {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="p-6 rounded-xl bg-card border border-primary/15 hover:border-primary/30 transition-all"
+                    className="p-6 lg:p-7 rounded-xl bg-card border border-primary/15 hover:border-primary/30 transition-all"
                   >
-                    <span className="font-display text-3xl font-extrabold gradient-purple-text">{r.metric}</span>
-                    <p className="font-display font-bold text-sm mt-2 text-foreground">{r.label}</p>
-                    <p className="text-xs text-muted-foreground mt-1">{r.detail}</p>
+                    <span className="font-display text-3xl lg:text-[2.1rem] font-extrabold gradient-purple-text">{r.metric}</span>
+                    <p className="font-display font-bold text-sm lg:text-base mt-2 text-foreground">{r.label}</p>
+                    <p className="text-xs lg:text-sm text-muted-foreground mt-1">{r.detail}</p>
                   </motion.div>
                 ))}
               </div>
 
               {/* Case Studies */}
-              <div className="mb-16">
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold mb-8 text-center">
+              <div className="mb-16 lg:mb-20">
+                <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold mb-8 lg:mb-10 text-center">
                   Case <span className="gradient-purple-text">Studies</span>
                 </h3>
-                <div className="grid md:grid-cols-3 gap-5">
+                <div className="grid md:grid-cols-3 gap-5 lg:gap-6">
                   {caseStudies.map((c, i) => (
                     <motion.div
                       key={i}
@@ -585,30 +602,30 @@ const FounderV3 = () => {
                       className="rounded-xl bg-background border border-border hover:border-primary/30 transition-all overflow-hidden"
                     >
                       <div className={`h-1.5 bg-gradient-to-r ${c.accent}`} />
-                      <div className="p-5">
+                      <div className="p-5 lg:p-6">
                         <div className="flex items-center gap-2 mb-3">
                           <TrendingUp className="w-4 h-4 text-success" />
-                          {c.logoOnWhite ? (
-                            <div className="inline-flex h-9 w-9 items-center justify-center bg-white">
-                              <img src={c.logo} alt={c.brand} loading="lazy" decoding="async" className="h-7 w-auto object-contain max-w-[140px]" />
-                            </div>
-                          ) : (
-                            <img src={c.logo} alt={c.brand} loading="lazy" decoding="async" className="h-6 w-auto object-contain max-w-[120px]" />
-                          )}
+                          <img
+                            src={c.logo}
+                            alt={c.brand}
+                            loading="lazy"
+                            decoding="async"
+                            className={`w-auto object-contain ${c.brand === "Kreo" ? "h-10 max-w-[250px]" : c.brand === "Bombay Shaving Co" ? "h-8 max-w-[145px]" : "h-6 max-w-[120px]"}`}
+                          />
                         </div>
                         <div className="space-y-2 mb-4">
                           <div>
                             <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Problem</span>
-                            <p className="text-xs text-secondary-foreground/80">{c.problem}</p>
+                            <p className="text-xs lg:text-sm text-secondary-foreground/80">{c.problem}</p>
                           </div>
                           <div>
                             <span className="text-[10px] uppercase tracking-wider text-muted-foreground">What we did</span>
-                            <p className="text-xs text-secondary-foreground/80">{c.fix}</p>
+                            <p className="text-xs lg:text-sm text-secondary-foreground/80">{c.fix}</p>
                           </div>
                         </div>
                         <div className="pt-3 border-t border-border">
-                          <p className="font-display text-2xl font-extrabold text-success">{c.result}</p>
-                          <p className="text-xs text-muted-foreground">{c.resultDetail}</p>
+                          <p className="font-display text-2xl lg:text-3xl font-extrabold text-success">{c.result}</p>
+                          <p className="text-xs lg:text-sm text-muted-foreground">{c.resultDetail}</p>
                         </div>
                       </div>
                     </motion.div>
@@ -617,8 +634,8 @@ const FounderV3 = () => {
               </div>
 
               {/* Testimonials */}
-              <div className="mb-16">
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold mb-8 text-center">
+              <div className="mb-16 lg:mb-20">
+                <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold mb-8 lg:mb-10 text-center">
                   What Brands <span className="gradient-purple-text">Say</span>
                 </h3>
                 <div className="overflow-hidden relative">
@@ -628,20 +645,20 @@ const FounderV3 = () => {
                     {marqueeTestimonials.map((t, i) => (
                       <div
                         key={i}
-                        className="shrink-0 w-[280px] sm:w-[320px] rounded-xl bg-card border border-border overflow-hidden hover:scale-[1.02] transition-transform"
+                        className="shrink-0 w-[280px] sm:w-[320px] lg:w-[360px] rounded-xl bg-card border border-border overflow-hidden hover:scale-[1.02] transition-transform"
                       >
-                        <div className="relative h-[180px] overflow-hidden">
+                        <div className="relative h-[180px] lg:h-[210px] overflow-hidden">
                           <img src={t.image} alt={`${t.brand} store`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                           <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-primary text-primary-foreground font-display font-bold text-xs flex items-center gap-1 shadow-md">
                             <TrendingUp className="w-3 h-3" />
                             {t.metric}
                           </div>
                         </div>
-                        <div className="p-4">
-                          <p className="text-xs text-muted-foreground leading-relaxed mb-3">"{t.quote}"</p>
+                        <div className="p-4 lg:p-5">
+                          <p className="text-xs lg:text-sm text-muted-foreground leading-relaxed mb-3">"{t.quote}"</p>
                           <div className="border-t border-border pt-2">
-                            <p className="font-display font-bold text-xs text-foreground">{t.brand}</p>
-                            <p className="text-[10px] text-muted-foreground">{t.tagline}</p>
+                            <p className="font-display font-bold text-xs lg:text-sm text-foreground">{t.brand}</p>
+                            <p className="text-[10px] lg:text-xs text-muted-foreground">{t.tagline}</p>
                           </div>
                         </div>
                       </div>
@@ -652,15 +669,25 @@ const FounderV3 = () => {
 
               {/* Investors / Backed By */}
               <div className="text-center">
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold mb-6">
+                <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold mb-6">
                   Backed by <span className="gradient-purple-text">industry leaders</span>
                 </h3>
-                <div className="flex items-center justify-center gap-6 flex-wrap">
-                  {investors.map((inv, i) => (
-                    <div key={i} className="px-5 py-3 rounded-xl bg-secondary border border-border">
-                      <span className="font-display font-bold text-sm text-foreground">{inv}</span>
-                    </div>
-                  ))}
+                <div className="overflow-hidden relative">
+                  <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-card/80 to-transparent z-10 pointer-events-none" />
+                  <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-card/80 to-transparent z-10 pointer-events-none" />
+                  <div className="flex gap-4 animate-logo-scroll w-max">
+                    {marqueeBackedByLogos.map((b, i) => (
+                      <div key={i} className="shrink-0 px-4 py-2.5 rounded-lg bg-white/95 border border-white/20 shadow-sm flex items-center justify-center h-[48px] min-w-[100px]">
+                        <img
+                          src={b.logo}
+                          alt={b.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-7 w-auto object-contain max-w-[100px]"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
                 <p className="text-xs text-muted-foreground mt-4">Trusted and backed by leading investors and enterprise partners</p>
               </div>
@@ -671,14 +698,14 @@ const FounderV3 = () => {
         {/* ═══════════════════════════════════════════════ */}
         {/* SECTION 5 – WHY FOUNDERS WORK WITH US */}
         {/* ═══════════════════════════════════════════════ */}
-        <section className="py-20 relative overflow-hidden">
-          <div className="container mx-auto px-4 relative z-10 max-w-3xl">
+        <section className="py-20 lg:py-24 relative overflow-hidden">
+          <div className="container mx-auto px-4 relative z-10 max-w-3xl lg:max-w-5xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={sectionVariants}>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-12 text-center">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-12 lg:mb-14 text-center">
                 Why founders <span className="gradient-purple-text">work with us</span>
               </h2>
 
-              <div className="grid sm:grid-cols-3 gap-6">
+              <div className="grid sm:grid-cols-3 gap-6 lg:gap-7">
                 {whyUs.map((w, i) => (
                   <motion.div
                     key={i}
@@ -686,13 +713,13 @@ const FounderV3 = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.12 }}
-                    className="text-center p-6 rounded-xl bg-card border border-border"
+                    className="text-center p-6 lg:p-7 rounded-xl bg-card border border-border"
                   >
                     <div className="p-3 rounded-xl bg-primary/10 w-fit mx-auto mb-4">
                       <w.icon className="w-6 h-6 text-primary" />
                     </div>
-                    <h3 className="font-display font-bold text-base mb-2 text-foreground">{w.title}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{w.desc}</p>
+                    <h3 className="font-display font-bold text-base lg:text-lg mb-2 text-foreground">{w.title}</h3>
+                    <p className="text-xs lg:text-sm text-muted-foreground leading-relaxed">{w.desc}</p>
                   </motion.div>
                 ))}
               </div>
@@ -703,19 +730,19 @@ const FounderV3 = () => {
         {/* ═══════════════════════════════════════════════ */}
         {/* SECTION 6 – WHAT YOU GET ON THE CALL */}
         {/* ═══════════════════════════════════════════════ */}
-        <section id="audit" className="py-20 bg-card/50 border-y border-border relative overflow-hidden">
+        <section id="audit" className="py-20 lg:py-24 bg-card/50 border-y border-border relative overflow-hidden">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-10 blur-[100px] bg-primary pointer-events-none" />
 
-          <div className="container mx-auto px-4 relative z-10 max-w-2xl">
+          <div className="container mx-auto px-4 relative z-10 max-w-2xl lg:max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={sectionVariants}>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-3 text-center">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-3 lg:mb-4 text-center">
                 What you get on the <span className="gradient-purple-text">call</span>
               </h2>
-              <p className="text-muted-foreground text-center mb-10 text-sm">
+              <p className="text-muted-foreground text-center mb-10 lg:mb-12 text-sm lg:text-base">
                 In your 20-minute Revenue Leak Review, we will:
               </p>
 
-              <div className="p-8 rounded-2xl bg-card border border-primary/20 shadow-purple-sm mb-8">
+              <div className="p-8 lg:p-10 rounded-2xl bg-card border border-primary/20 shadow-purple-sm mb-8">
                 <div className="space-y-5 mb-8">
                   {callIncludes.map((item, i) => (
                     <motion.div
@@ -727,7 +754,7 @@ const FounderV3 = () => {
                       className="flex items-start gap-3"
                     >
                       <CheckCircle2 className="w-5 h-5 text-success shrink-0 mt-0.5" />
-                      <p className="text-sm text-secondary-foreground/80">{item}</p>
+                      <p className="text-sm lg:text-base text-secondary-foreground/80">{item}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -747,10 +774,10 @@ const FounderV3 = () => {
         {/* ═══════════════════════════════════════════════ */}
         {/* SECTION 7 – FAQ */}
         {/* ═══════════════════════════════════════════════ */}
-        <section className="py-20 relative overflow-hidden">
-          <div className="container mx-auto px-4 relative z-10 max-w-2xl">
+        <section className="py-20 lg:py-24 relative overflow-hidden">
+          <div className="container mx-auto px-4 relative z-10 max-w-2xl lg:max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={sectionVariants}>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-10 text-center">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-10 lg:mb-12 text-center">
                 Common <span className="gradient-purple-text">questions</span>
               </h2>
 
@@ -766,15 +793,15 @@ const FounderV3 = () => {
         {/* ═══════════════════════════════════════════════ */}
         {/* FINAL SECTION */}
         {/* ═══════════════════════════════════════════════ */}
-        <section className="py-24 relative overflow-hidden">
+        <section className="py-24 lg:py-28 relative overflow-hidden">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-10 blur-[120px] bg-primary pointer-events-none" />
 
-          <div className="container mx-auto px-4 relative z-10 text-center max-w-2xl">
+          <div className="container mx-auto px-4 relative z-10 text-center max-w-2xl lg:max-w-4xl">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={sectionVariants}>
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-5xl font-extrabold mb-4 leading-tight">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-6xl font-extrabold mb-4 lg:mb-5 leading-tight">
                 Before increasing your ad budget again…
               </h2>
-              <p className="text-muted-foreground mb-8 text-base">
+              <p className="text-muted-foreground mb-8 text-base lg:text-lg">
                 Make sure your website isn't costing you sales.
               </p>
 
