@@ -322,6 +322,9 @@ const FounderV3 = () => {
   };
 
   const updateField = (field: keyof LeadFormData, value: string) => {
+    if (formError) {
+      setFormError("");
+    }
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -332,7 +335,7 @@ const FounderV3 = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^[+\d][\d\s-]{6,19}$/;
 
-    if (!formData.fullName || !formData.email || !formData.phone || !formData.websiteUrl || !formData.adSpend) {
+    if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.websiteUrl.trim() || !formData.adSpend.trim()) {
       setFormError("Please fill all fields.");
       return;
     }
@@ -372,16 +375,19 @@ const FounderV3 = () => {
 
     setIsSubmitting(true);
     try {
-      await fetch(webhookUrl, {
+      // Don't block UX on webhook latency; fire request in background.
+      void fetch(webhookUrl, {
         method: "POST",
         mode: "no-cors",
+        keepalive: true,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+      }).catch(() => {
+        // Intentionally ignored: redirect should not depend on webhook response time.
       });
+
       setFormData(initialLeadForm);
       navigate("/founderslander/thankyou");
-    } catch {
-      setFormError("We could not submit your details. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -861,6 +867,7 @@ const FounderV3 = () => {
                 </label>
                 <input
                   id="fullName"
+                  required
                   value={formData.fullName}
                   onChange={(e) => updateField("fullName", e.target.value)}
                   className="w-full rounded-xl border border-border bg-secondary px-4 py-3 text-sm text-foreground outline-none ring-0 transition-colors focus:border-primary"
@@ -876,6 +883,7 @@ const FounderV3 = () => {
                   <input
                     id="email"
                     type="email"
+                    required
                     value={formData.email}
                     onChange={(e) => updateField("email", e.target.value)}
                     className="w-full rounded-xl border border-border bg-secondary px-4 py-3 text-sm text-foreground outline-none ring-0 transition-colors focus:border-primary"
@@ -888,6 +896,7 @@ const FounderV3 = () => {
                   </label>
                   <input
                     id="phone"
+                    required
                     value={formData.phone}
                     onChange={(e) => updateField("phone", e.target.value)}
                     className="w-full rounded-xl border border-border bg-secondary px-4 py-3 text-sm text-foreground outline-none ring-0 transition-colors focus:border-primary"
@@ -902,6 +911,7 @@ const FounderV3 = () => {
                 </label>
                 <input
                   id="websiteUrl"
+                  required
                   value={formData.websiteUrl}
                   onChange={(e) => updateField("websiteUrl", e.target.value)}
                   className="w-full rounded-xl border border-border bg-secondary px-4 py-3 text-sm text-foreground outline-none ring-0 transition-colors focus:border-primary"
@@ -915,6 +925,7 @@ const FounderV3 = () => {
                 </label>
                 <select
                   id="adSpend"
+                  required
                   value={formData.adSpend}
                   onChange={(e) => updateField("adSpend", e.target.value)}
                   className="w-full rounded-xl border border-border bg-secondary px-4 py-3 text-sm text-foreground outline-none ring-0 transition-colors focus:border-primary"
