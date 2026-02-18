@@ -13,9 +13,9 @@ import logoConscious from "@/assets/founderslander/logos/conscious-chemist.png";
 import logoHappi from "@/assets/founderslander/logos/happi-planet.avif";
 import logoWiselife from "@/assets/founderslander/logos/wiselife-new.avif";
 import logoKreo from "@/assets/founderslander/logos/kreo.png";
-import logoSanfe from "@/assets/founderslander/logos/sanfe.png";
-import logoPlum from "@/assets/founderslander/logos/plum.png";
-import logoSugar from "@/assets/founderslander/logos/sugar.png";
+// import logoSanfe from "@/assets/founderslander/logos/sanfe.png";
+// import logoPlum from "@/assets/founderslander/logos/plum.png";
+// import logoSugar from "@/assets/founderslander/logos/sugar.png";
 
 // Testimonial images
 import imgFinalBoss from "@/assets/founderslander/testimonials/final-boss-sour.png";
@@ -36,11 +36,10 @@ const trustLogos = [
   { name: "Happi Planet", logo: logoHappi },
   { name: "Protouch", logo: logoProtouch },
   { name: "Wiselife", logo: logoWiselife },
-  { name: "Kreo", logo: logoKreo },
-  { name: "Sanfe", logo: logoSanfe },
-  { name: "Plum", logo: logoPlum },
-  { name: "Sugar Cosmetics", logo: logoSugar },
+  { name: "Kreo", logo: logoKreo }
 ];
+
+const marqueeTrustLogos = [...trustLogos, ...trustLogos, ...trustLogos];
 
 const largerTrustLogos = new Set([
   "Protouch",
@@ -96,6 +95,7 @@ const caseStudies = [
   {
     brand: "Bombay Shaving Co",
     logo: logoBombay,
+    logoOnWhite: true,
     problem: "Low conversion rates across SKUs",
     fix: "End-to-end ownership of product pages",
     result: "2X CVR",
@@ -148,6 +148,8 @@ const testimonials = [
     image: imgWiselife,
   },
 ];
+
+const marqueeTestimonials = [...testimonials, ...testimonials];
 
 const investors = [
   "Beenext",
@@ -368,7 +370,7 @@ const FounderV3 = () => {
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border">
         <div className="container mx-auto flex items-center justify-between py-4 px-4">
-          <img src={troopodLogo} alt="Troopod" className="h-8 w-auto" />
+          <img src={troopodLogo} alt="Troopod" className="h-8 w-auto" decoding="async" />
           <a
             href="#audit"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gradient-purple-bg text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity"
@@ -428,11 +430,13 @@ const FounderV3 = () => {
                   <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
                   <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
                   <div className="flex gap-4 animate-logo-scroll w-max">
-                    {[...trustLogos, ...trustLogos, ...trustLogos].map((b, i) => (
+                    {marqueeTrustLogos.map((b, i) => (
                       <div key={i} className="shrink-0 px-4 py-2.5 rounded-lg bg-white/95 border border-white/20 shadow-sm flex items-center justify-center h-[48px] min-w-[100px]">
                         <img
                           src={b.logo}
                           alt={b.name}
+                          loading={i < trustLogos.length ? "eager" : "lazy"}
+                          decoding="async"
                           className={`w-auto object-contain ${largerTrustLogos.has(b.name) ? "h-8 max-w-[100px]" : "h-7 max-w-[90px]"}`}
                         />
                       </div>
@@ -584,7 +588,13 @@ const FounderV3 = () => {
                       <div className="p-5">
                         <div className="flex items-center gap-2 mb-3">
                           <TrendingUp className="w-4 h-4 text-success" />
-                          <img src={c.logo} alt={c.brand} className="h-6 w-auto object-contain max-w-[120px]" />
+                          {c.logoOnWhite ? (
+                            <div className="inline-flex h-9 w-9 items-center justify-center bg-white">
+                              <img src={c.logo} alt={c.brand} loading="lazy" decoding="async" className="h-7 w-auto object-contain max-w-[140px]" />
+                            </div>
+                          ) : (
+                            <img src={c.logo} alt={c.brand} loading="lazy" decoding="async" className="h-6 w-auto object-contain max-w-[120px]" />
+                          )}
                         </div>
                         <div className="space-y-2 mb-4">
                           <div>
@@ -615,13 +625,13 @@ const FounderV3 = () => {
                   <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-card/80 to-transparent z-10 pointer-events-none" />
                   <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-card/80 to-transparent z-10 pointer-events-none" />
                   <div className="flex gap-5 animate-logo-scroll w-max">
-                    {[...testimonials, ...testimonials].map((t, i) => (
+                    {marqueeTestimonials.map((t, i) => (
                       <div
                         key={i}
                         className="shrink-0 w-[280px] sm:w-[320px] rounded-xl bg-card border border-border overflow-hidden hover:scale-[1.02] transition-transform"
                       >
                         <div className="relative h-[180px] overflow-hidden">
-                          <img src={t.image} alt={`${t.brand} store`} className="w-full h-full object-cover" />
+                          <img src={t.image} alt={`${t.brand} store`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                           <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-primary text-primary-foreground font-display font-bold text-xs flex items-center gap-1 shadow-md">
                             <TrendingUp className="w-3 h-3" />
                             {t.metric}
@@ -781,7 +791,7 @@ const FounderV3 = () => {
       {/* Footer */}
       <footer className="py-8 border-t border-border">
         <div className="container mx-auto px-4 text-center">
-          <img src={troopodLogo} alt="Troopod" className="h-7 w-auto mx-auto" />
+          <img src={troopodLogo} alt="Troopod" className="h-7 w-auto mx-auto" loading="lazy" decoding="async" />
           <p className="text-xs text-muted-foreground/50 mt-2">© 2026 Troopod. All rights reserved.</p>
         </div>
       </footer>
