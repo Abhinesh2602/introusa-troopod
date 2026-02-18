@@ -8,15 +8,10 @@ import OptionsSection from "@/components/OptionsSection";
 import AboutSection from "@/components/AboutSection";
 import SolutionsSection from "@/components/SolutionsSection";
 import CTASection from "@/components/CTASection";
-import { trackMetaPageView } from "@/lib/metaPixel";
 
 
 const Index = () => {
   const location = useLocation();
-
-  useEffect(() => {
-    trackMetaPageView();
-  }, []);
 
   useEffect(() => {
     if (location.hash) {

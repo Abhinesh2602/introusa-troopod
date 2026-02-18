@@ -1,9 +1,7 @@
 import { BarChart3, CalendarDays, Clock3, Target, Zap } from "lucide-react";
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import troopodLogo from "@/assets/troopod-logo.png";
 import "./founderslander.css";
-import { trackMetaPageView } from "@/lib/metaPixel";
 
 const stats = [
   {
@@ -29,10 +27,6 @@ const stats = [
 ];
 
 const FounderslanderThankYou = () => {
-  useEffect(() => {
-    trackMetaPageView();
-  }, []);
-
   return (
     <div className="founderslander min-h-screen bg-background text-foreground">
       <main className="relative min-h-screen overflow-hidden">

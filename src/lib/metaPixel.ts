@@ -1,7 +1,16 @@
 declare global {
+  interface FbqFunction {
+    (...args: unknown[]): void;
+    callMethod?: (...args: unknown[]) => void;
+    push?: (...args: unknown[]) => void;
+    loaded?: boolean;
+    version?: string;
+    queue?: unknown[][];
+  }
+
   interface Window {
-    fbq?: (...args: unknown[]) => void;
-    _fbq?: (...args: unknown[]) => void;
+    fbq?: FbqFunction;
+    _fbq?: FbqFunction;
   }
 }
 
@@ -22,16 +31,15 @@ export const initMetaPixel = () => {
   if (typeof window === "undefined" || typeof document === "undefined" || isInitialized) return;
 
   if (!window.fbq) {
-    const fbq = function (...args: unknown[]) {
-      (fbq as unknown as { callMethod?: (...params: unknown[]) => void; queue: unknown[] }).callMethod
-        ? (fbq as unknown as { callMethod: (...params: unknown[]) => void }).callMethod(...args)
-        : (fbq as unknown as { queue: unknown[] }).queue.push(args);
-    } as unknown as ((...args: unknown[]) => void) & {
-      push: (...args: unknown[]) => void;
-      loaded: boolean;
-      version: string;
-      queue: unknown[];
-      callMethod?: (...args: unknown[]) => void;
+    const fbq: FbqFunction = (...args: unknown[]) => {
+      if (fbq.callMethod) {
+        fbq.callMethod(...args);
+        return;
+      }
+      if (!fbq.queue) {
+        fbq.queue = [];
+      }
+      fbq.queue.push(args);
     };
 
     fbq.push = fbq;
@@ -52,3 +60,11 @@ export const trackMetaPageView = () => {
   window.fbq?.("track", "PageView");
 };
 
+export const trackMetaEvent = (eventName: string, params?: Record<string, string | number | boolean>) => {
+  initMetaPixel();
+  if (params) {
+    window.fbq?.("track", eventName, params);
+    return;
+  }
+  window.fbq?.("track", eventName);
+};
