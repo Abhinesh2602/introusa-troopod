@@ -2,7 +2,6 @@ import { ArrowRight, TrendingDown, BarChart3, IndianRupee, MessageSquare, Target
 import { useEffect, useState, type HTMLAttributes } from "react";
 import { useNavigate } from "react-router-dom";
 import "./founderslander.css";
-import { trackMetaEvent } from "@/lib/metaPixel";
 
 // Brand logos
 import logoBombay from "@/assets/founderslander/logos/bombay-shaving-co.png";
@@ -311,10 +310,6 @@ const FounderV3 = () => {
   }, [isFormOpen]);
 
   const openLeadForm = () => {
-    trackMetaEvent("Contact", {
-      content_name: "Open Founderslander Lead Form",
-      content_category: "CTA Click",
-    });
     setIsFormOpen(true);
   };
   const closeLeadForm = () => {
@@ -388,10 +383,7 @@ const FounderV3 = () => {
         // Intentionally ignored: redirect should not depend on webhook response time.
       });
 
-      trackMetaEvent("Lead", {
-        content_name: "Founderslander Revenue Leak Review",
-        content_category: "Form Submission",
-      });
+      window.fbq?.("track", "Lead");
       setFormData(initialLeadForm);
       navigate("/founderslander/thankyou");
     } finally {
