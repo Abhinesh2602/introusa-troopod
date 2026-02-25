@@ -12,6 +12,7 @@ interface TestimonialAuthor {
   position: string;
   photo?: string;
   companyLogo?: string;
+  companyLogoWhiteBg?: boolean;
 }
 
 interface CaseStudyProps {
@@ -53,7 +54,7 @@ const ShowcaseContent = ({ showcase }: { showcase: NonNullable<CaseStudyProps["s
   if (showcase.type === "video") {
     const isPortrait = showcase.aspectRatio === "9/16";
     return (
-      <div className={`${isPortrait ? "aspect-[9/16] max-h-[500px]" : "aspect-video w-full max-w-3xl"} rounded-lg overflow-hidden border border-border`}>
+      <div className={`${isPortrait ? "aspect-[9/16] max-h-[420px]" : "aspect-video w-full max-w-3xl"} rounded-lg overflow-hidden border border-border`}>
         <video
           src={showcase.src}
           className="w-full h-full object-cover"
@@ -157,7 +158,7 @@ const CaseStudyCard = ({
 
         {/* Right-positioned showcase */}
         {showcase && isShowcaseRight && (
-          <div className="md:w-[504px] md:shrink-0 flex flex-col items-center mt-8 md:mt-0">
+          <div className="md:w-[504px] md:shrink-0 flex flex-col items-center mt-6 md:mt-0">
             <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
               {showcase.title || "Showcase"}
             </h4>
@@ -245,11 +246,21 @@ const CaseStudyCard = ({
                   )}
                 </div>
                 {testimonialAuthor.companyLogo && (
-                  <img
-                    src={testimonialAuthor.companyLogo}
-                    alt="Company"
-                    className="h-6 object-contain"
-                  />
+                  testimonialAuthor.companyLogoWhiteBg ? (
+                    <div className="bg-white rounded-sm px-2 py-1">
+                      <img
+                        src={testimonialAuthor.companyLogo}
+                        alt="Company"
+                        className="h-6 object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <img
+                      src={testimonialAuthor.companyLogo}
+                      alt="Company"
+                      className="h-6 object-contain"
+                    />
+                  )
                 )}
               </div>
             )}
