@@ -14,7 +14,6 @@ import bulbulLogo from "@/assets/founderslander/logos/Bulbul.avif";
 import anuragPhoto from "@/assets/team/anurag.jpg";
 import damenschLogo from "@/assets/brands/damensch.webp";
 import homelaneLogo from "@/assets/brands/homelane.webp";
-import ajayPhoto from "@/assets/team/ajay.jpg";
 
 const caseStudies = [
   {
@@ -232,9 +231,8 @@ const caseStudies = [
     ],
     testimonial: "\"We first partnered with Troopod to optimize the visitor to lead journey for our sister brand, Downup. Through a focused 50/50 A/B test, we saw a remarkable 13.5 percent increase in conversion rates. Encouraged by these results, we are now expanding our partnership to our primary brand HomeLane and excited to see the broader impact Troopod will deliver at scale.\"",
     testimonialAuthor: {
-      name: "Ajay Maheska",
-      position: "Marketing Director",
-      photo: ajayPhoto,
+      name: "Marketing Team",
+      position: "HomeLane",
       companyLogo: homelaneLogo,
     },
   },
