@@ -86,7 +86,7 @@ const caseStudies = [
     testimonial: "\"Troopod built our entire website from scratch and transformed our product pages into high-converting sales pages incredibly fast without compromising site speed. Truly professional, proactive, and results-driven\"",
     testimonialAuthor: {
       name: "Avantika Chaudhary",
-      position: "",
+      position: "DTC Head, 100Days",
       photo: avantikaPhoto,
       companyLogo: nxtfaceLogo,
     },
@@ -116,21 +116,21 @@ const caseStudies = [
     testimonial: "\"I can confidently say working with Troopod is a great experience. They manage our website end to end, handle content updates, build high converting landing pages, and help us improve our CRO. Their team is responsive, reliable, and always available for support. We are very happy with the results and highly recommend them.\"",
     testimonialAuthor: {
       name: "Soumya Sahoo",
-      position: "",
+      position: "EIR, Happi Planet",
       photo: soumyaphoto,
       companyLogo: happilogo,
     },
   },
   {
-    title: "How Gataca boosted AOV by 225% and grew sales by 20% with conversion-focused ecommerce execution",
+    title: "How VC-Backed brand Gataca increased AOV by 225% through conversion-focused ecommerce execution",
     aboutBrand: {
-      text: "{Gataca} is an Indian D2C beauty and personal care supplements brand offering research-backed performance, wellness, and longevity products designed to boost energy, endurance, and overall health.",
+      text: "{Gataca} is a venture-backed DTC wellness and performance supplements brand delivering science-backed formulations designed to enhance energy, endurance, recovery, and long-term health optimization.",
       link: { label: "Gataca", url: "https://www.gataca.in/" },
     },
     problem:
       "Although traffic was strong, Gataca's ecommerce experience wasn't converting optimally. Average order values were low, and sales growth was limited due to unclear product journeys and under-optimized checkout and upsell flows.",
     solution:
-      "Troopod took over Gataca's tech stack and CRO strategy, improving site performance, restructuring product pages, implementing intelligent cross-sell/upsell funnels, and optimizing purchase experiences.",
+      "Troopod activated its Performance Agent and TrooCRO Intelligence to rebuild Gataca's tech and conversion infrastructure, improve site speed, embed AI-driven cross-sell intelligence with human oversight, and increase AOV through strategic pack-size and bundling optimization within the first 1.5 fold.",
     showcase: {
       type: "video" as const,
       src: "/videos/Gataca.mp4",
@@ -143,7 +143,7 @@ const caseStudies = [
       { value: "225%", label: "AOV Increase" },
       { value: "20%", label: "Total Sales Increase" },
     ],
-    testimonial: "\"Working with Troopod has been a highly positive experience for our team. Their end-to-end management approach, combined with well-planned and thoughtfully executed CRO initiatives, has led to measurable improvements in user engagement and overall conversion rates. The team is reliable, responsive, and solutions-oriented. We appreciate their structured approach and ongoing commitment to delivering tangible business impact.\"",
+    testimonial: "\"Working with Troopod has been a highly positive experience. Their structured CRO execution and end-to-end ownership delivered clear improvements in engagement and conversion performance.\"",
     testimonialAuthor: {
       name: "Aditya",
       position: "Founder, Gataca",
@@ -152,20 +152,21 @@ const caseStudies = [
     },
   },
   {
-    title: "How Bulbul Fashion reduced bounce rate by 20% and increased time on site by 25% through CRO-led UX optimization",
+    title: "How a modern fusion apparel brand reduced bounce rate by 20% through CRO-Led UX optimization",
     aboutBrand: {
-      text: "Bulbul Fashion is an Indian D2C fashion brand offering trend-driven apparel at accessible price points, with strong traffic coming from performance marketing.",
+      text: "{Bulbul Fashion} is an Indian DTC fashion brand offering trend-driven apparel at accessible price points, with strong traffic coming from performance marketing.",
+      link: { label: "Bulbul Fashion", url: "https://bulbulfashions.com/" },
     },
     problem:
       "Despite healthy traffic, Bulbul Fashion faced a high bounce rate and low average time on site, especially on key landing pages and PDPs. Users were dropping off before exploring the collection.",
     solution:
-      "Troopod conducted a UX and behavior audit to identify friction points. We optimized the above-the-fold experience, improved visual hierarchy, refined product storytelling, added clearer CTAs, and reduced page load friction. Content was aligned better with user intent to encourage deeper browsing.",
+      "Troopod conducted a deep UX and behavior audit to identify friction points across the journey. Our development agents then rebuilt key experience layers while the CRO Intelligence ran structured experimentation to optimize the above-the-fold section, refine visual hierarchy, strengthen product storytelling, sharpen CTAs, and reduce performance bottlenecks to deliver a high-converting landing experience.",
     showcase: {
       type: "video" as const,
       src: "/videos/Bulbul.mp4",
       title: "Product Page Showcase",
     },
-    outcome: "User engagement improved as visitors explored more products longer.\nImproved page performance reduced early drop-offs and strengthened sessions.",
+    outcome: "Users stayed longer, explored more products, and dropped off less due to a faster, clearer, and more conversion-focused experience.",
     metrics: [
       { value: "20%", label: "Bounce Rate", arrowDown: true },
       { value: "25%", label: "Average Time on Site" },
@@ -179,14 +180,15 @@ const caseStudies = [
     },
   },
   {
-    title: "How Damensch increased conversion by 179% and boosted add-to-cart rate by 80% with full-funnel CRO execution",
+    title: "How $75M-valued brand Damensch increased conversions by 179% through full-funnel CRO execution",
     aboutBrand: {
-      text: "Damensch is a leading Indian D2C men's apparel brand known for premium essentials, comfort-first designs, and strong brand recall in the urban fashion segment.",
+      text: "{Damensch} is a leading DTC men's apparel brand known for premium essentials, comfort-first designs, and strong brand recall in the urban fashion segment.",
+      link: { label: "Damensch", url: "https://www.damensch.com/" },
     },
     problem:
       "Despite high traffic and brand awareness, Damensch faced gaps in conversion efficiency. Users were browsing but not adding products to cart or completing purchases at the desired rate.",
     solution:
-      "Troopod took charge of tech optimization and CRO. We improved site speed, refined PDP layouts, clarified value propositions, strengthened size and fit communication, optimized CTAs, and reduced friction across the add-to-cart and checkout journey.",
+      "Troopod revamped Damensch's catalog experience and deployed its conversion stack including TrooFeed for video commerce, TrooReview for marketplace-backed social proof, and TrooCart for dynamic checkout optimization, driving stronger buying intent and higher conversions.",
     showcase: {
       type: "video" as const,
       src: "/videos/Damensch.mp4",
@@ -194,7 +196,7 @@ const caseStudies = [
       position: "right" as const,
       aspectRatio: "9/16" as const,
     },
-    outcome: "Conversion rate improved significantly through optimized purchase journeys.\nAdd to cart actions increased due to clearer product presentation.",
+    outcome: "Conversions and add-to-cart actions increased significantly through a stronger catalog experience and optimized full-funnel purchase journey.",
     metrics: [
       { value: "179%", label: "Conversion Rate Increase" },
       { value: "80%", label: "Add-to-Cart Rate Increase" },
@@ -209,14 +211,15 @@ const caseStudies = [
     },
   },
   {
-    title: "How HomeLane improved visitor-to-lead conversion by 13.5% with CRO-led journey optimization",
+    title: "How $400 million company HomeLane increased visitor-to-lead conversion 13.5% with strategic CRO execution",
     aboutBrand: {
-      text: "HomeLane is a leading Indian home interiors and modular solutions brand offering design-to-execution services for urban homeowners.",
+      text: "{HomeLane} is a leading home interiors and modular solutions brand offering design-to-execution services for urban homeowners.",
+      link: { label: "HomeLane", url: "https://www.homelane.com/" },
     },
     problem:
       "Although HomeLane generated strong website traffic, visitor-to-lead conversion was lower than expected. Users were browsing but not engaging deeply enough to submit inquiries or request consultations.",
     solution:
-      "Troopod led HomeLane's tech and CRO optimization. We improved site performance, restructured key landing pages, simplified navigation, strengthened content clarity, and placed high-intent lead CTAs at critical decision points.",
+      "Troopod transformed HomeLane’s discovery journey using TrooFeed for immersive visual engagement and TrooCatalogue to optimize structure and decision flow, reducing friction and driving stronger visitor-to-lead conversions.",
     showcase: {
       type: "video" as const,
       src: "/videos/Hoemlane.mp4",
@@ -224,12 +227,12 @@ const caseStudies = [
       position: "right" as const,
       aspectRatio: "9/16" as const,
     },
-    outcome: "Visitor-to-lead conversion increased through clearer journeys and stronger CTAs.\nAverage session time increased due to improved content engagement.",
+    outcome: "Visitor-to-lead conversions improved and session duration increased through clearer journeys, stronger CTAs, and more engaging content experiences.",
     metrics: [
       { value: "13.5%", label: "Visitor-to-Lead Increase" },
       { value: "27%", label: "Session Time Increase" },
     ],
-    testimonial: "\"We first partnered with Troopod to optimize the visitor to lead journey for our sister brand, Downup. Through a focused 50/50 A/B test, we saw a remarkable 13.5 percent increase in conversion rates. Encouraged by these results, we are now expanding our partnership to our primary brand HomeLane and excited to see the broader impact Troopod will deliver at scale.\"",
+    testimonial: "\"We first partnered with Troopod to optimize the visitor-to-lead journey for our sister brand, Doowup. Through a focused 50/50 A/B test, we saw a remarkable 13.5% increase in conversion rates. Encouraged by these results, we're now expanding our partnership to our Primary brand, Homelane, and are excited to see the broader impact Troopod will deliver at scale.\"",
     testimonialAuthor: {
       name: "Marketing Team",
       position: "HomeLane",
