@@ -7,10 +7,10 @@ import homelaneLogo from "@/assets/brands/homelane.webp";
 
 const brands = [
   { name: "Colgate", logo: colgateLogo, caseStudyLink: "/case-studies#case-study-2" },
-  { name: "DaMENSCH", logo: damenschLogo },
+  { name: "DaMENSCH", logo: damenschLogo, caseStudyLink: "/case-studies#case-study-7" },
   { name: "Conscious Chemist", logo: consciousChemistLogo },
   { name: "Obvi", logo: obviLogo },
-  { name: "HomeLane", logo: homelaneLogo },
+  { name: "HomeLane", logo: homelaneLogo, caseStudyLink: "/case-studies#case-study-8" },
 ];
 
 const CTASection = () => {
