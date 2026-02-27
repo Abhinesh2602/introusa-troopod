@@ -122,7 +122,7 @@ const caseStudies = [
     },
   },
   {
-    title: "How VC-Backed brand Gataca increased AOV by 225% through conversion-focused ecommerce execution",
+    title: "How a VC-backed brand Gataca increased AOV by 225% through conversion-focused ecommerce execution",
     aboutBrand: {
       text: "{Gataca} is a venture-backed DTC wellness and performance supplements brand delivering science-backed formulations designed to enhance energy, endurance, recovery, and long-term health optimization.",
       link: { label: "Gataca", url: "https://www.gataca.in/" },
@@ -130,7 +130,7 @@ const caseStudies = [
     problem:
       "Although traffic was strong, Gataca's ecommerce experience wasn't converting optimally. Average order values were low, and sales growth was limited due to unclear product journeys and under-optimized checkout and upsell flows.",
     solution:
-      "Troopod activated its Performance Agent and TrooCRO Intelligence to rebuild Gataca's tech and conversion infrastructure, improve site speed, embed AI-driven cross-sell intelligence with human oversight, and increase AOV through strategic pack-size and bundling optimization within the first 1.5 fold.",
+      "Troopod activated its Performance Agent and TrooCRO intelligence agent to rebuild Gataca's tech and conversion infrastructure, improve site speed, embed AI-driven cross-sell intelligence with human oversight, and increase AOV through strategic pack-size and bundling optimization within the first 1.5 fold.",
     showcase: {
       type: "video" as const,
       src: "/videos/Gataca.mp4",
@@ -160,7 +160,7 @@ const caseStudies = [
     problem:
       "Despite healthy traffic, Bulbul Fashion faced a high bounce rate and low average time on site, especially on key landing pages and PDPs. Users were dropping off before exploring the collection.",
     solution:
-      "Troopod conducted a deep UX and behavior audit to identify friction points across the journey. Our development agents then rebuilt key experience layers while the CRO Intelligence ran structured experimentation to optimize the above-the-fold section, refine visual hierarchy, strengthen product storytelling, sharpen CTAs, and reduce performance bottlenecks to deliver a high-converting landing experience.",
+      "Troopod conducted a deep UX and behavior audit to identify friction points across the journey. Our development agents then rebuilt key experience layers while the CRO intelligence agent ran structured experimentation to optimize the above-the-fold section, refine visual hierarchy, strengthen product storytelling, sharpen CTAs, and reduce performance bottlenecks to deliver a high-converting landing experience.",
     showcase: {
       type: "video" as const,
       src: "/videos/Bulbul.mp4",
@@ -180,7 +180,7 @@ const caseStudies = [
     },
   },
   {
-    title: "How $75M-valued brand Damensch increased conversions by 179% through full-funnel CRO execution",
+    title: "How a $75M brand Damensch increased conversions by 179% through conversion-focussed troopod modules",
     aboutBrand: {
       text: "{Damensch} is a leading DTC men's apparel brand known for premium essentials, comfort-first designs, and strong brand recall in the urban fashion segment.",
       link: { label: "Damensch", url: "https://www.damensch.com/" },
@@ -196,7 +196,7 @@ const caseStudies = [
       position: "right" as const,
       aspectRatio: "9/16" as const,
     },
-    outcome: "Conversions and add-to-cart actions increased significantly through a stronger catalog experience and optimized full-funnel purchase journey.",
+    outcome: "Conversions and add-to-cart actions increased significantly through a stronger catalog, review and cart experience.",
     metrics: [
       { value: "179%", label: "Conversion Rate Increase" },
       { value: "80%", label: "Add-to-Cart Rate Increase" },
@@ -211,7 +211,7 @@ const caseStudies = [
     },
   },
   {
-    title: "How $400 million company HomeLane increased visitor-to-lead conversion 13.5% with strategic CRO execution",
+    title: "How a $400M leading Furniture brand increased visitor-to-lead conversion by 13.5%",
     aboutBrand: {
       text: "{HomeLane} is a leading home interiors and modular solutions brand offering design-to-execution services for urban homeowners.",
       link: { label: "HomeLane", url: "https://www.homelane.com/" },
