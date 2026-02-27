@@ -59,16 +59,29 @@
 }
 
 @layer utilities {
+  @keyframes mobile-logo-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-mobile-logo-scroll {
+    animation: mobile-logo-scroll 18s linear infinite;
+  }
+
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, hsl(262 83% 58%), hsl(262 70% 72%));
   }
 
   .section-padding {
-    @apply px-6 md:px-12 lg:px-24 py-20 md:py-28 lg:py-32;
+    @apply px-4 sm:px-6 md:px-12 lg:px-24 py-14 sm:py-16 md:py-28 lg:py-32;
   }
 
   .section-padding-sm {
-    @apply px-6 md:px-12 lg:px-24 py-12 md:py-16;
+    @apply px-4 sm:px-6 md:px-12 lg:px-24 py-10 sm:py-12 md:py-16;
   }
 }

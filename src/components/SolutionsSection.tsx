@@ -84,16 +84,16 @@ const solutions: Solution[] = [
 const SolutionsSection = () => {
   return (
     <section id="solutions" className="section-padding">
-      <div className="max-w-6xl mx-auto space-y-12 md:space-y-16">
+      <div className="max-w-6xl mx-auto space-y-10 md:space-y-16">
         {solutions.map((solution, index) => (
           <div key={index}>
             {index > 0 && <hr className="border-border mb-12 md:mb-16" />}
-            <div className="space-y-10">
+            <div className="space-y-8 md:space-y-10">
             <div className="space-y-4">
               <span className="text-primary text-sm font-medium tracking-wide uppercase">
                 TROOSOLUTION {index + 1}
               </span>
-              <h3 className="text-2xl md:text-3xl lg:text-4xl font-semibold leading-tight tracking-tight bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, hsl(0 0% 95%) 0%, hsl(262 83% 58%) 100%)' }}>
+              <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold leading-tight tracking-tight bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(90deg, hsl(0 0% 95%) 0%, hsl(262 83% 58%) 100%)' }}>
                 {solution.title}
               </h3>
             </div>
@@ -178,7 +178,7 @@ const SolutionsSection = () => {
                       />
                     </div>
                   ) : (
-                    <div className="aspect-[9/16] max-h-[600px] rounded-lg overflow-hidden border border-border">
+                    <div className="aspect-[9/16] w-full max-w-[280px] sm:max-w-[360px] md:max-w-[420px] rounded-lg overflow-hidden border border-border">
                       <video
                         src={solution.videoUrl}
                         title={solution.title}
@@ -251,7 +251,7 @@ const SolutionsSection = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="max-w-[35%]">
+                  <div className="w-full max-w-[280px] sm:max-w-[320px] md:max-w-[35%]">
                     <div className="rounded-lg overflow-hidden border border-border aspect-[9/16]">
                       <video
                         src={solution.videoUrl}
@@ -290,7 +290,7 @@ const SolutionsSection = () => {
                     {solution.whatWeDo}
                   </p>
                 </div>
-                <div className="grid grid-cols-2 gap-16 max-w-[70%] mx-auto">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10 md:gap-16 w-full sm:max-w-[90%] md:max-w-[70%] mx-auto">
                   <div className="space-y-3">
                     <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
                       Before

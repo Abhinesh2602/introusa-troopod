@@ -29,15 +29,15 @@ const OptionsSection = () => {
           as of today
         </h2>
 
-        <div className="mt-16 md:mt-20 overflow-x-auto">
-          <table className="w-full border-collapse" style={{ fontSize: '1.06rem' }}>
+        <div className="mt-10 sm:mt-12 md:mt-20 overflow-x-auto rounded-lg border border-border">
+          <table className="w-full min-w-[680px] border-collapse text-sm md:text-base">
             <thead className="bg-card">
               <tr className="border-b border-border/50">
-                <th className="text-left font-medium text-foreground py-6 pl-6 pr-4">Key Limitations</th>
+                <th className="text-left font-medium text-foreground py-4 md:py-6 pl-4 md:pl-6 pr-3 md:pr-4">Key Limitations</th>
                 {columns.map((col) => (
                   <th
                     key={col}
-                    className="text-center font-medium text-muted-foreground py-6 px-4 min-w-[160px]"
+                    className="text-center font-medium text-muted-foreground py-4 md:py-6 px-3 md:px-4 min-w-[160px]"
                   >
                     {col}
                   </th>
@@ -50,13 +50,13 @@ const OptionsSection = () => {
                   key={row.label}
                   className={i < rows.length - 1 ? "border-b border-border/50" : ""}
                 >
-                  <td className="py-6 pr-4 font-medium text-foreground pl-6">
+                  <td className="py-4 md:py-6 pr-3 md:pr-4 font-medium text-foreground pl-4 md:pl-6">
                     {row.label}
                   </td>
                   {row.values.map((val, j) => (
                     <td
                       key={j}
-                      className="py-6 px-4 text-center text-muted-foreground"
+                      className="py-4 md:py-6 px-3 md:px-4 text-center text-muted-foreground"
                     >
                       {val}
                     </td>
@@ -67,7 +67,7 @@ const OptionsSection = () => {
           </table>
         </div>
 
-        <p className="text-center text-muted-foreground mt-12 md:mt-16 text-lg md:text-xl lg:text-2xl">
+        <p className="text-center text-muted-foreground mt-10 md:mt-16 text-base sm:text-lg md:text-xl lg:text-2xl">
           Each option solves part of the problem, none solve it fully
         </p>
       </div>

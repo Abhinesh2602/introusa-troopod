@@ -27,11 +27,11 @@ const ProblemSection = () => {
           is harder than it should be
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8 mt-16 md:mt-20">
+        <div className="grid md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mt-10 sm:mt-12 md:mt-20">
           {problems.map((item) => (
             <div
               key={item.title}
-              className="bg-card border border-border rounded-lg p-10 md:p-12 text-center"
+              className="bg-card border border-border rounded-lg p-6 sm:p-8 md:p-12 text-center"
             >
               <div className="flex justify-center mb-6">
                 <item.icon className="w-10 h-10 text-primary" />
@@ -44,7 +44,7 @@ const ProblemSection = () => {
           ))}
         </div>
 
-        <p className="text-center text-muted-foreground mt-12 md:mt-16 text-lg md:text-xl lg:text-2xl">
+        <p className="text-center text-muted-foreground mt-10 md:mt-16 text-base sm:text-lg md:text-xl lg:text-2xl">
           Websites stays the same, whereas marketing evolves daily
         </p>
       </div>

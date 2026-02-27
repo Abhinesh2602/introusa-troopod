@@ -54,7 +54,7 @@ const ShowcaseContent = ({ showcase }: { showcase: NonNullable<CaseStudyProps["s
   if (showcase.type === "video") {
     const isPortrait = showcase.aspectRatio === "9/16";
     return (
-      <div className={`${isPortrait ? "aspect-[9/16] max-h-[420px]" : "aspect-video w-full max-w-3xl"} rounded-lg overflow-hidden border border-border`}>
+      <div className={`${isPortrait ? "w-full max-w-[280px] sm:max-w-[340px] aspect-[9/16] max-h-[420px]" : "aspect-video w-full max-w-3xl"} rounded-lg overflow-hidden border border-border`}>
         <video
           src={showcase.src}
           className="w-full h-full object-cover"

@@ -43,16 +43,16 @@ const AboutSection = () => {
           </span>
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8 mt-16 md:mt-20">
+        <div className="grid md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mt-10 sm:mt-12 md:mt-20">
           {usps.map((usp) => (
             <div
               key={usp.title}
-              className="bg-card border border-border rounded-lg p-10 md:p-12 text-center"
+              className="bg-card border border-border rounded-lg p-6 sm:p-8 md:p-12 text-center"
             >
               <div className="flex justify-center mb-6">
                 <usp.icon className="w-10 h-10 text-primary" />
               </div>
-              <h3 className="text-lg font-medium mb-2 whitespace-nowrap">{usp.title}</h3>
+              <h3 className="text-base sm:text-lg font-medium mb-2">{usp.title}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-line">
                 {usp.description}
               </p>
@@ -60,7 +60,7 @@ const AboutSection = () => {
           ))}
         </div>
 
-        <p className="text-center text-muted-foreground mt-12 md:mt-16 text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto leading-relaxed">
+        <p className="text-center text-muted-foreground mt-10 md:mt-16 text-base sm:text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto leading-relaxed">
           Troopod combines human expertise with AI execution to help marketing
           teams move faster and get real results
         </p>
@@ -75,13 +75,28 @@ const AboutSection = () => {
           <p className="text-sm font-medium text-muted-foreground tracking-widest uppercase" style={{ marginBottom: '25px' }}>
             Compatible with Modern Commerce Platforms
           </p>
-          <div className="flex flex-wrap justify-between items-center w-full">
+          <div className="relative md:hidden overflow-hidden">
+            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-8 bg-gradient-to-r from-background to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-8 bg-gradient-to-l from-background to-transparent" />
+            <div className="flex w-max gap-8 animate-mobile-logo-scroll">
+              {[...platformLogos, ...platformLogos].map((platform, index) => (
+                <div
+                  key={`${platform.name}-${index}`}
+                  className="flex h-8 min-w-[120px] items-center justify-center overflow-hidden"
+                >
+                  <img
+                    src={platform.logo}
+                    alt={platform.name}
+                    className={`w-auto object-contain ${platform.noFilter ? '' : 'brightness-0 invert'}`}
+                    style={{ height: `${platform.height}px`, transform: platform.offsetY ? `translateY(${platform.offsetY}px)` : undefined, opacity: 0.21 }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="hidden md:flex md:flex-wrap md:justify-between gap-6 items-center w-full">
             {platformLogos.map((platform) => (
-              <div
-                key={platform.name}
-                className="flex items-center justify-center overflow-hidden"
-                style={{ height: '36px' }}
-              >
+              <div key={platform.name} className="flex h-9 items-center justify-center overflow-hidden">
                 <img
                   src={platform.logo}
                   alt={platform.name}
