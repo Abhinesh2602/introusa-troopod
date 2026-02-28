@@ -14,6 +14,8 @@ import bulbulLogo from "@/assets/founderslander/logos/Bulbul.avif";
 import anuragPhoto from "@/assets/team/anurag.jpg";
 import damenschLogo from "@/assets/brands/damensch.webp";
 import homelaneLogo from "@/assets/brands/homelane.webp";
+import swatiPhoto from "@/assets/team/swati.jpg";
+import nabhisutraLogo from "@/assets/brands/nabisutra.jpg";
 
 const caseStudies = [
   {
@@ -238,6 +240,59 @@ const caseStudies = [
       position: "HomeLane",
       companyLogo: homelaneLogo,
     },
+  },
+  {
+    title: "How Shark Tank brand Nabhisutra eliminated fragmented execution by centralizing end-to-end website ownership",
+    aboutBrand: {
+      text: "{Nabhisutra} is a Shark Tank-featured Ayurvedic wellness brand reviving traditional navel oiling remedies for modern consumers, blending ancient formulations with a digital-first, DTC approach.",
+      link: { label: "Nabhisutra", url: "https://nabhisutra.com/" },
+    },
+    problem:
+      "Despite strong post-Shark Tank momentum, Nabhisutra struggled with fragmented website management across multiple vendors, leading to slow updates, inconsistent execution, and limited performance optimization.",
+    solution:
+      "Troopod centralized ongoing website management, handling banner and offer rollouts, Shopify app consultation and setup, and rapid landing page refinements during sale periods. Our development agents ensured faster execution cycles, cleaner implementation, and seamless coordination across updates to keep the site conversion-ready at all times.",
+    showcase: {
+      type: "video" as const,
+      src: "/videos/Nabhisutra.mp4",
+      title: "Landing Page Showcase",
+      position: "right" as const,
+      aspectRatio: "9/16" as const,
+    },
+    outcome:
+      "Website execution became centralized, faster, and more reliable, enabling smoother updates and better sale-readiness across campaigns.",
+    metrics: [
+      { value: "3X", label: "Faster Execution", hideArrow: true },
+    ],
+    testimonial:
+      "\"Troopod took complete ownership of Nabhisutra's website from speed and backend stability to smooth updates and ongoing management. Their proactive approach has made the site faster, more reliable, and easier to scale, while letting us focus on the business instead of tech issues.\"",
+    testimonialAuthor: {
+      name: "Swati",
+      position: "Founder, Nabhisutra",
+      photo: swatiPhoto,
+      companyLogo: nabhisutraLogo,
+      companyLogoWhiteBg: true,
+    },
+  },
+  {
+    title: "How a VC-backed brand Conscious Chemist streamlined website management through centralized tech and CRO execution",
+    aboutBrand: {
+      text: "{Conscious Chemist} is a VC-backed, science-driven skincare brand focused on clean, performance-led formulations. The brand blends clinically researched ingredients with transparent positioning to deliver targeted skincare solutions through a strong DTC-first approach.",
+      link: { label: "Conscious Chemist", url: "https://consciouschemist.com/" },
+    },
+    problem:
+      "As a fast-scaling DTC brand, Conscious Chemist required stronger technical stability and structured experimentation to support high-traffic campaigns. Their BYOB (Build Your Own Bundle) page faced performance bottlenecks, logic inconsistencies, and limited optimization, impacting bundle conversions and user experience.",
+    solution:
+      "Troopod took ownership of the BYOB page end-to-end, rebuilding the bundle architecture to ensure cleaner logic, faster load performance, and seamless product selection. Our development agents optimized the codebase, stabilized dynamic pricing calculations, and removed friction in variant selection and cart syncing. We also refined the UI flow to make bundle creation more intuitive, ensuring clearer value communication and a smoother path to checkout.",
+    showcase: {
+      type: "video" as const,
+      src: "/videos/conscious chemist.mp4",
+      title: "Landing Page Showcase",
+    },
+    outcome:
+      "The optimized BYOB experience led to a 27% reduction in bounce rate, improved bundle engagement, and created a smoother, higher-intent conversion journey.",
+    metrics: [
+      { value: "27%", label: "Bounce Rate", arrowDown: true },
+    ],
   },
 ];
 
