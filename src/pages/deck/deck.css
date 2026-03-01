@@ -1,0 +1,19 @@
+.deck-root {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.24), transparent 35%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.16), transparent 30%),
+    linear-gradient(180deg, rgba(10, 10, 13, 1) 0%, rgba(11, 10, 16, 1) 65%, rgba(13, 11, 20, 1) 100%);
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes deck-logo-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.deck-logo-scroll {
+  animation: deck-logo-scroll 34s linear infinite;
+}
