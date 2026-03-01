@@ -10,6 +10,7 @@ import FounderV3 from "./pages/founderslander/FounderV3";
 import FounderslanderThankYou from "./pages/founderslander/FounderslanderThankYou";
 import NotFound from "./pages/NotFound";
 import ProposalPage from "./proposals/ProposalPage";
+import Deck from "./pages/Deck";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/founderslander" element={<FounderV3 />} />
           <Route path="/founderslander/thankyou" element={<FounderslanderThankYou />} />
+          <Route path="/deck" element={<Deck />} />
           <Route path="/proposal/:proposalSlug" element={<ProposalPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

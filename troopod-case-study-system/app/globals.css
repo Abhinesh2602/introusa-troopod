@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-canvas: #eaf2f5;
+  --color-panel: #f8fbfc;
+  --color-text: #082034;
+  --color-muted: #4b6072;
+  --color-accent: #0f8d97;
+  --color-line: #c9d7e0;
+  --color-success: #0f6f57;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-canvas text-text font-body antialiased;
+}
+
+.section-fade {
+  background: linear-gradient(180deg, rgba(248, 251, 252, 0.98) 0%, rgba(248, 251, 252, 0.66) 100%);
+}
