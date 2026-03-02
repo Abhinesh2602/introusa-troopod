@@ -242,7 +242,7 @@ const caseStudies = [
     },
   },
   {
-    title: "How Shark Tank brand Nabhisutra eliminated fragmented execution by centralizing end-to-end website ownership",
+    title: "How Shark Tank brand Nabhisutra accelerated website execution through centralized ownership",
     aboutBrand: {
       text: "{Nabhisutra} is a Shark Tank-featured Ayurvedic wellness brand reviving traditional navel oiling remedies for modern consumers, blending ancient formulations with a digital-first, DTC approach.",
       link: { label: "Nabhisutra", url: "https://nabhisutra.com/" },
@@ -250,7 +250,7 @@ const caseStudies = [
     problem:
       "Despite strong post-Shark Tank momentum, Nabhisutra struggled with fragmented website management across multiple vendors, leading to slow updates, inconsistent execution, and limited performance optimization.",
     solution:
-      "Troopod centralized ongoing website management, handling banner and offer rollouts, Shopify app consultation and setup, and rapid landing page refinements during sale periods. Our development agents ensured faster execution cycles, cleaner implementation, and seamless coordination across updates to keep the site conversion-ready at all times.",
+      "Troopod centralized ongoing website management, handling banner and offer rollouts, Shopify app consultation and setup, and rapid landing page refinements during sale periods. Troopod's development agents ensured faster execution cycles, cleaner implementation, and seamless coordination across updates to keep the site conversion-ready consistently.",
     showcase: {
       type: "video" as const,
       src: "/videos/Nabhisutra.mp4",
@@ -282,7 +282,7 @@ const caseStudies = [
     problem:
       "As a fast-scaling DTC brand, Conscious Chemist required stronger technical stability and structured experimentation to support high-traffic campaigns. Their BYOB (Build Your Own Bundle) page faced performance bottlenecks, logic inconsistencies, and limited optimization, impacting bundle conversions and user experience.",
     solution:
-      "Troopod took ownership of the BYOB page end-to-end, rebuilding the bundle architecture to ensure cleaner logic, faster load performance, and seamless product selection. Our development agents optimized the codebase, stabilized dynamic pricing calculations, and removed friction in variant selection and cart syncing. We also refined the UI flow to make bundle creation more intuitive, ensuring clearer value communication and a smoother path to checkout.",
+      "Troopod took ownership of the BYOB page end-to-end, rebuilding the bundle architecture to ensure cleaner logic, faster load performance, and seamless product selection. Troopod's development agents optimized the codebase, stabilized dynamic pricing calculations, and removed friction in variant selection and cart syncing. We also refined the UI flow to make bundle creation more intuitive, ensuring clearer value communication and a smoother path to checkout.",
     showcase: {
       type: "video" as const,
       src: "/videos/conscious chemist.mp4",
