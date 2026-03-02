@@ -10,6 +10,7 @@ export function DeckHero({ hero }: { hero: HeroData }) {
       <div className="mx-auto flex min-h-[78vh] max-w-7xl items-center px-4 py-12 text-center md:px-10 md:py-16">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-5">
           <img src="/deck/assets/branding/troopod-logo.png" alt="Troopod" className="h-10 w-auto md:h-14" />
+          <p className="text-sm font-medium text-primary/90 md:text-base">Backed by leaders at Shopify, Amazon, Walmart</p>
           <p className="text-gradient text-base font-semibold md:text-xl">{hero.kicker}</p>
           <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">{hero.headline}</h1>
           <p className="text-base text-secondary-foreground md:text-xl">{hero.subheadline}</p>

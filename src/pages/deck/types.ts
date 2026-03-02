@@ -58,6 +58,7 @@ export type CaseStudyData = {
   offerings: OfferingItem[];
   workSteps: WorkStep[];
   indiaCaseStudies: IndiaCaseStudy[];
+  galleryImages: string[];
   commercials: CommercialPlan[];
   closure: ClosureData;
 };

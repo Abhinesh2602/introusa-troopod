@@ -1,4 +1,5 @@
 import { User } from "lucide-react";
+import { cn } from "@/lib/utils";
 import jyotishkoImg from "@/assets/team/jyotishko.jpeg";
 import brendaImg from "@/assets/team/brenda.png";
 import zviImg from "@/assets/team/zvi.png";
@@ -15,9 +16,16 @@ const teamMembers = [
   { id: 6, name: "Zvi Cole", title: "Product Advisor", bio: "Founder ZMG Advisors, Ex-Revlon, Nivea", photo: zviImg, objectPosition: "center 15%", scale: 1.175 },
 ];
 
-const TeamSection = () => {
+type TeamSectionProps = {
+  maxMembers?: number;
+  className?: string;
+};
+
+const TeamSection = ({ maxMembers, className }: TeamSectionProps) => {
+  const visibleMembers = typeof maxMembers === "number" ? teamMembers.slice(0, maxMembers) : teamMembers;
+
   return (
-    <section className="section-padding text-center">
+    <section className={cn("section-padding text-center", className)}>
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight">
           <span className="text-gradient">Built by operators</span>{" "}
@@ -26,7 +34,7 @@ const TeamSection = () => {
 
         <div className="mt-16 md:mt-20">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto">
-            {teamMembers.map((member) => (
+            {visibleMembers.map((member) => (
               <div
                 key={member.id}
                 className="rounded-xl border border-border bg-secondary/40 overflow-hidden flex flex-col"

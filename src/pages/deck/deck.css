@@ -17,3 +17,31 @@
 .deck-logo-scroll {
   animation: deck-logo-scroll 34s linear infinite;
 }
+
+@keyframes audit-orbit {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes audit-pulse {
+  0%, 100% { box-shadow: 0 25px 60px rgba(124, 58, 237, 0.45); }
+  50% { box-shadow: 0 30px 80px rgba(139, 92, 246, 0.55); }
+}
+
+.audit-orbit-ring {
+  animation: audit-orbit 36s linear infinite;
+}
+
+.audit-center-node {
+  animation: audit-pulse 2.8s ease-in-out infinite;
+}
+
+.audit-step-card {
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.audit-step-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(139, 92, 246, 0.65);
+  box-shadow: 0 20px 38px rgba(139, 92, 246, 0.22);
+}

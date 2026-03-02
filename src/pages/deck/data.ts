@@ -148,6 +148,11 @@ export const deckData: CaseStudyData = {
       ]
     }
   ],
+  galleryImages: [
+    '/deck/assets/branding/beforeafter1.jpeg',
+    '/deck/assets/branding/beforeafter2.jpeg',
+    '/deck/assets/branding/beforeafter3.jpeg'
+  ],
   commercials: [
     {
       title: 'Trial',
