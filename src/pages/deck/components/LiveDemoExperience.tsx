@@ -4,7 +4,7 @@ const demoSteps = [
     label: 'STEP 1',
     title: 'Pre-Built Revamp',
     description:
-      'Before the call, we run your store through our internal revamp engine and generate an upgraded version of your homepage and PDP.',
+      'Before the call, we run your store through our Troopod development agent and generate an upgraded version of your homepage and PDP.',
   },
   {
     step: '02',
