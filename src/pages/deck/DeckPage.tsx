@@ -5,6 +5,7 @@ import { DeckHero } from '@/pages/deck/components/Hero';
 import { DeckBackedByCarousel } from '@/pages/deck/components/BackedByCarousel';
 import { DeckOfferings } from '@/pages/deck/components/Offerings';
 import { DeckHowWeWork } from '@/pages/deck/components/HowWeWork';
+import { DeckLiveDemoExperience } from '@/pages/deck/components/LiveDemoExperience';
 import { DeckCaseStudiesCarousel } from '@/pages/deck/components/CaseStudiesCarousel';
 import { DeckImageGallerySection } from '@/pages/deck/components/ImageGallerySection';
 import { DeckAuditProcess } from '@/pages/deck/components/AuditProcess';
@@ -38,6 +39,10 @@ const DeckPage = () => {
 
       <DeckSection>
         <DeckHowWeWork steps={deckData.workSteps} />
+      </DeckSection>
+
+      <DeckSection>
+        <DeckLiveDemoExperience />
       </DeckSection>
 
       <DeckSection>
