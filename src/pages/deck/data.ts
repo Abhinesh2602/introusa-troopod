@@ -1,4 +1,7 @@
 import type { CaseStudyData } from '@/pages/deck/types';
+import kreoLogo from '@/assets/founderslander/logos/kreo.png';
+import naturalsSalonLogo from '@/assets/founderslander/logos/naturals-salon.avif';
+import wiselifeLogo from '@/assets/founderslander/logos/wiselife-new.avif';
 
 export const deckData: CaseStudyData = {
   hero: {
@@ -8,21 +11,36 @@ export const deckData: CaseStudyData = {
     credibilityLine: 'Through Data-Driven CRO, Design and Performance Optimization',
     brands: [
       { name: 'Bombay Shaving Co', logo: '/deck/assets/brand-logos/bombay-shaving-company.png' },
-      { name: 'Gataca', logo: '/deck/assets/brand-logos/gataca.avif' },
       { name: 'NXTFACE', logo: '/deck/assets/brand-logos/nxtface.png' },
       { name: 'Damensch', logo: '/deck/assets/brand-logos/damensch.png' },
       { name: 'HomeLane', logo: '/deck/assets/brand-logos/homelane.png' },
       { name: 'Conscious Chemist', logo: '/deck/assets/brand-logos/conscious-chemist.png' },
       { name: 'Happi Planet', logo: '/deck/assets/brand-logos/happi-planet.png' },
-      { name: 'Bulbul Fashion', logo: '/deck/assets/brand-logos/bulbul-fashion.avif' }
+      { name: 'Bulbul Fashion', logo: '/deck/assets/brand-logos/bulbul-fashion.avif' },
+      { name: 'Kreo', logo: kreoLogo },
+      { name: 'Naturals Salon', logo: naturalsSalonLogo },
+      { name: 'Wiselife', logo: wiselifeLogo }
     ]
   },
+  backedByImages: [
+    'https://i.postimg.cc/R0Cwxrs1/Sean-Simon-Co-Founder-Blurbs-362-x-453-px-3.jpg',
+    'https://i.postimg.cc/zBYT11Hm/Sean-Simon-Co-Founder-Blurbs-362-x-453-px-12.jpg',
+    'https://i.postimg.cc/13dQ61sw/Kunal-Shah-10.png',
+    'https://i.postimg.cc/XJ1ZyLq3/Sean-Simon-Co-Founder-Blurbs-4.jpg',
+    'https://i.postimg.cc/CMNk9XFv/Sean-Simon-Co-Founder-Blurbs-362-x-453-px-13.jpg',
+    'https://i.postimg.cc/J0hBBqw2/Sean-Simon-Co-Founder-Blurbs-362-x-453-px-18.jpg',
+    'https://i.postimg.cc/rsqXc8NX/Kunal-Shah-13.png',
+    'https://i.postimg.cc/3wDHFfx6/Kunal-Shah-11.png',
+    'https://i.postimg.cc/3N9MxPty/Kunal-Shah-12.png',
+    'https://i.postimg.cc/fLcn63Xf/Kunal-Shah-14.png',
+    'https://i.postimg.cc/k43P1NV5/Kunal-Shah-9.png'
+  ],
   offerings: [
     {
-      title: 'Real-time Website Performance Optimization',
-      problem: 'Slow websites and script-heavy pages reduce conversion and increase paid traffic leakage.',
-      whatWeDo: 'Audit CWV bottlenecks, optimize rendering path, and continuously monitor page speed impact after each release.',
-      impact: '2x faster load speed and better conversion intent capture'
+      title: 'Conversion Rate Optimization (CRO)',
+      problem: 'Paid traffic lands on pages that are not optimized for conversion, causing revenue leakage across the funnel.',
+      whatWeDo: 'Audit user behavior, identify high-impact friction points, and run continuous CRO experiments across PDP, cart, and checkout.',
+      impact: 'Higher visitor-to-cart and cart-to-purchase conversion with measurable ROI from existing traffic'
     },
     {
       title: 'Rapid Website & Feature Development',
@@ -31,10 +49,10 @@ export const deckData: CaseStudyData = {
       impact: 'New campaign-ready page live within 24 hours'
     },
     {
-      title: 'End-to-End Website Management',
-      problem: 'Fragmented ownership across teams slows execution and reduces testing velocity.',
-      whatWeDo: 'Operate as an external growth pod for design, dev, CRO changes, and release governance.',
-      impact: 'In-house execution speed without in-house hiring overhead'
+      title: 'Performance Optimization & End-to-End Website Management',
+      problem: 'Slow pages, technical debt, and fragmented ownership delay execution and reduce conversion performance.',
+      whatWeDo: 'Continuously optimize Core Web Vitals, manage design-dev releases, and handle day-to-day website execution as an accountable external growth pod.',
+      impact: 'Faster website performance and in-house execution speed without in-house team overhead'
     },
     {
       title: 'Ad-to-Landing Personalization at Scale',

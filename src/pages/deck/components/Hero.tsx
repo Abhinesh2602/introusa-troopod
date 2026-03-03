@@ -27,7 +27,14 @@ export function DeckHero({ hero }: { hero: HeroData }) {
               key={`${brand.name}-${index}`}
               className="flex h-14 min-w-[170px] items-center justify-center rounded-xl border border-white/20 bg-white/95 px-4 shadow-[0_10px_30px_-16px_rgba(255,255,255,0.45)] transition hover:scale-[1.02]"
             >
-              <img src={brand.logo} alt={brand.name} className="max-h-9 w-auto object-contain" loading="lazy" />
+              <img
+                src={brand.logo}
+                alt={brand.name}
+                className={`w-auto object-contain ${
+                  brand.name === 'Kreo' ? 'max-h-[104px]' : brand.name === 'Sanfe' ? 'max-h-[61px]' : 'max-h-9'
+                }`}
+                loading="lazy"
+              />
             </div>
           ))}
         </div>

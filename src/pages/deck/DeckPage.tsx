@@ -2,6 +2,7 @@ import './deck.css';
 import { deckData } from '@/pages/deck/data';
 import { DeckLayout, DeckSection } from '@/pages/deck/components/Layout';
 import { DeckHero } from '@/pages/deck/components/Hero';
+import { DeckBackedByCarousel } from '@/pages/deck/components/BackedByCarousel';
 import { DeckOfferings } from '@/pages/deck/components/Offerings';
 import { DeckHowWeWork } from '@/pages/deck/components/HowWeWork';
 import { DeckCaseStudiesCarousel } from '@/pages/deck/components/CaseStudiesCarousel';
@@ -17,6 +18,10 @@ const DeckPage = () => {
     <DeckLayout>
       <DeckSection className="px-0 py-0">
         <DeckHero hero={deckData.hero} />
+      </DeckSection>
+
+      <DeckSection className="pt-6 md:pt-8">
+        <DeckBackedByCarousel images={deckData.backedByImages} />
       </DeckSection>
 
       <DeckSection className="pt-0">

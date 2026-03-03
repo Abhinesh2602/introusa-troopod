@@ -26,7 +26,7 @@ export function DeckAuditProcess() {
     <div className="mx-auto max-w-6xl">
       <div className="mx-auto max-w-4xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Framework</p>
-        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Audit Process</h2>
+        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">CRO Process</h2>
       </div>
 
       <div className="mt-8 block lg:hidden">

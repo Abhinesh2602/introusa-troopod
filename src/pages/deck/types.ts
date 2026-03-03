@@ -55,6 +55,7 @@ export type ClosureData = {
 
 export type CaseStudyData = {
   hero: HeroData;
+  backedByImages: string[];
   offerings: OfferingItem[];
   workSteps: WorkStep[];
   indiaCaseStudies: IndiaCaseStudy[];
