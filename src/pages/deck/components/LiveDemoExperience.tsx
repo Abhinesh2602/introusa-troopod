@@ -31,7 +31,7 @@ export function DeckLiveDemoExperience() {
         <p className="mt-3 text-sm text-muted-foreground md:text-base">
           On the demo call, we don&apos;t walk you through slides.
           <br />
-          We showcase your revamped website built and hosted on a live preview URL.
+          We showcase your revamped page built by Troopod development agent.
         </p>
       </div>
 
