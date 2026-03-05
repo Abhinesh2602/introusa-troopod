@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { IndiaCaseStudy } from '@/pages/deck/types';
 
 const perSlideDesktop = 2;
@@ -6,11 +6,6 @@ const perSlideDesktop = 2;
 export function DeckCaseStudiesCarousel({ items }: { items: IndiaCaseStudy[] }) {
   const [index, setIndex] = useState(0);
   const slideCount = Math.ceil(items.length / perSlideDesktop);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setIndex((prev) => (prev + 1) % slideCount), 4500);
-    return () => window.clearInterval(timer);
-  }, [slideCount]);
 
   const slides = useMemo(() => {
     const chunks: IndiaCaseStudy[][] = [];
@@ -26,8 +21,22 @@ export function DeckCaseStudiesCarousel({ items }: { items: IndiaCaseStudy[] }) 
           <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">India Growth Stories in Motion</h2>
         </div>
         <div className="mt-4 flex justify-center gap-2 md:absolute md:right-0 md:top-0 md:mt-0">
-          <button type="button" onClick={() => setIndex((prev) => (prev - 1 + slideCount) % slideCount)} className="rounded-full border border-border bg-card px-3 py-2 text-xs font-semibold uppercase tracking-[0.1em]">Prev</button>
-          <button type="button" onClick={() => setIndex((prev) => (prev + 1) % slideCount)} className="rounded-full border border-border bg-card px-3 py-2 text-xs font-semibold uppercase tracking-[0.1em]">Next</button>
+          <button
+            type="button"
+            onClick={() => setIndex((prev) => (prev - 1 + slideCount) % slideCount)}
+            className="rounded-full border border-border bg-card px-3 py-2 text-sm font-semibold"
+            aria-label="Previous case study slide"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => setIndex((prev) => (prev + 1) % slideCount)}
+            className="rounded-full border border-border bg-card px-3 py-2 text-sm font-semibold"
+            aria-label="Next case study slide"
+          >
+            →
+          </button>
         </div>
       </div>
 

@@ -4,8 +4,8 @@ export function DeckHowWeWork({ steps }: { steps: WorkStep[] }) {
   return (
     <div className="relative">
       <div className="mx-auto max-w-4xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">How We Work</p>
-        <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">Operator-Led Execution Model</h2>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">How We Work</p>
+        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Operator-Led Execution Model</h2>
         <p className="mt-3 text-sm text-muted-foreground md:text-base">Structured growth workflow designed for faster experiments and measurable wins.</p>
       </div>
       <div className="pointer-events-none absolute left-0 right-0 top-[190px] hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent lg:block" />

@@ -26,8 +26,8 @@ export function DeckLiveDemoExperience() {
   return (
     <div className="relative">
       <div className="mx-auto max-w-4xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">LIVE DEMO EXPERIENCE</p>
-        <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">We Don&apos;t Pitch. We Switch Tabs.</h2>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">LIVE DEMO EXPERIENCE</p>
+        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">We Find Problems. We Show Solutions.</h2>
         <p className="mt-3 text-sm text-muted-foreground md:text-base">
           On the demo call, we don&apos;t walk you through slides.
           <br />

@@ -19,15 +19,16 @@ const teamMembers = [
 type TeamSectionProps = {
   maxMembers?: number;
   className?: string;
+  headingClassName?: string;
 };
 
-const TeamSection = ({ maxMembers, className }: TeamSectionProps) => {
+const TeamSection = ({ maxMembers, className, headingClassName }: TeamSectionProps) => {
   const visibleMembers = typeof maxMembers === "number" ? teamMembers.slice(0, maxMembers) : teamMembers;
 
   return (
     <section className={cn("section-padding text-center", className)}>
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight">
+        <h2 className={cn("text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight tracking-tight", headingClassName)}>
           <span className="text-gradient">Built by operators</span>{" "}
           who've owned growth at billion-dollar consumer brands
         </h2>

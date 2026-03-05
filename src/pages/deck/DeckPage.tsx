@@ -12,6 +12,7 @@ import { DeckAuditProcess } from '@/pages/deck/components/AuditProcess';
 import { DeckCommercials } from '@/pages/deck/components/Commercials';
 import { DeckFooter } from '@/pages/deck/components/Footer';
 import { DeckPreDemoQuestions } from '@/pages/deck/components/PreDemoQuestions';
+import { DeckUspSection } from '@/pages/deck/components/UspSection';
 import TeamSection from '@/components/TeamSection';
 
 const DeckPage = () => {
@@ -21,15 +22,15 @@ const DeckPage = () => {
         <DeckHero hero={deckData.hero} />
       </DeckSection>
 
-      <DeckSection className="pt-6 md:pt-8">
+      <DeckSection>
         <DeckBackedByCarousel images={deckData.backedByImages} />
       </DeckSection>
 
-      <DeckSection className="pt-0">
-        <TeamSection maxMembers={3} className="!pt-4 !pb-4 md:!pt-8 md:!pb-6" />
+      <DeckSection>
+        <TeamSection maxMembers={3} className="!py-0" headingClassName="text-2xl md:text-3xl lg:text-3xl" />
       </DeckSection>
 
-      <DeckSection className="pt-0 md:pt-0">
+      <DeckSection>
         <DeckPreDemoQuestions />
       </DeckSection>
 
@@ -42,19 +43,23 @@ const DeckPage = () => {
       </DeckSection>
 
       <DeckSection>
-        <DeckLiveDemoExperience />
+        <DeckAuditProcess />
       </DeckSection>
 
       <DeckSection>
         <DeckCaseStudiesCarousel items={deckData.indiaCaseStudies} />
       </DeckSection>
 
-      <DeckSection className="pt-2">
+      <DeckSection>
         <DeckImageGallerySection images={deckData.galleryImages} />
       </DeckSection>
 
-      <DeckSection className="pt-4">
-        <DeckAuditProcess />
+      <DeckSection>
+        <DeckLiveDemoExperience />
+      </DeckSection>
+
+      <DeckSection>
+        <DeckUspSection />
       </DeckSection>
 
       <DeckSection>

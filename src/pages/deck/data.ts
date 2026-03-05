@@ -164,6 +164,58 @@ export const deckData: CaseStudyData = {
         { value: '13.5%', label: 'Lead Conversion Lift', trend: 'up' },
         { value: '27%', label: 'Session Time Lift', trend: 'up' }
       ]
+    },
+    {
+      brand: 'Happi Planet',
+      category: 'Home Care',
+      title: 'How Happi Planet shipped a high impact product page in hours',
+      challenge: 'Campaign traffic needed a dedicated landing experience, but development timelines were too slow.',
+      solution: 'Built and launched a campaign-first product page with mobile-first UX, stronger hierarchy, and optimized frontend performance.',
+      outcome: 'Landing page went live the same day and improved campaign engagement quality.',
+      videoSrc: '/videos/case-study-4-showcase.mov',
+      metrics: [
+        { value: '30%', label: 'Bounce Rate Drop', trend: 'down' },
+        { value: '63%', label: 'Session Time Lift', trend: 'up' }
+      ]
+    },
+    {
+      brand: 'Bulbul Fashion',
+      category: 'Apparel',
+      title: 'How Bulbul Fashion reduced bounce by 20% through CRO-led UX optimization',
+      challenge: 'Healthy traffic was dropping early due to weak visual hierarchy and unclear product journeys.',
+      solution: 'Ran behavior audit and rebuilt key UX layers with better structure, faster loading, and stronger CTA flow.',
+      outcome: 'Users explored more products and dropped less due to a clearer conversion-focused experience.',
+      videoSrc: '/videos/Bulbul.mp4',
+      videoAspect: 'landscape',
+      metrics: [
+        { value: '20%', label: 'Bounce Rate Drop', trend: 'down' },
+        { value: '25%', label: 'Time on Site Lift', trend: 'up' }
+      ]
+    },
+    {
+      brand: 'Nabhisutra',
+      category: 'Ayurvedic Wellness',
+      title: 'How Nabhisutra accelerated website execution through centralized ownership',
+      challenge: 'Multiple vendors created delays, inconsistent execution, and limited optimization velocity.',
+      solution: 'Centralized website management, sale-period rollouts, and rapid landing page refinements with dedicated execution support.',
+      outcome: 'Website operations became faster, cleaner, and consistently conversion-ready.',
+      videoSrc: '/videos/Nabhisutra.mp4',
+      metrics: [
+        { value: '3X', label: 'Execution Speed', trend: 'up' }
+      ]
+    },
+    {
+      brand: 'Conscious Chemist',
+      category: 'Skincare',
+      title: 'How Conscious Chemist improved bundle page performance and engagement',
+      challenge: 'The BYOB flow had logic friction and performance bottlenecks that hurt conversion intent.',
+      solution: 'Rebuilt bundle architecture, optimized dynamic pricing and variant handling, and refined UX for faster, clearer bundle creation.',
+      outcome: 'Bundle experience became smoother with lower bounce and better engagement quality.',
+      videoSrc: '/videos/conscious chemist.mp4',
+      videoAspect: 'landscape',
+      metrics: [
+        { value: '27%', label: 'Bounce Rate Drop', trend: 'down' }
+      ]
     }
   ],
   galleryImages: [
@@ -206,6 +258,6 @@ export const deckData: CaseStudyData = {
   ],
   closure: {
     headline: 'Ready to Build Your Next Conversion Story?',
-    subheadline: 'Deploy the same modular framework across 50+ brands with zero design debt and faster GTM cycles.'
+    subheadline: 'Personalized, solution-centric website growth framework trusted by 100+ D2C brands for faster GTM and stronger conversion outcomes.'
   }
 };

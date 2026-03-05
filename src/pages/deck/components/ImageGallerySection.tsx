@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 type ImageGallerySectionProps = {
   images: string[];
@@ -9,6 +9,13 @@ const ANIMATION_MS = 220;
 export function DeckImageGallerySection({ images }: ImageGallerySectionProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [perSlide, setPerSlide] = useState(() => {
+    if (typeof window === 'undefined') return 1;
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 640) return 2;
+    return 1;
+  });
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -32,34 +39,95 @@ export function DeckImageGallerySection({ images }: ImageGallerySectionProps) {
     window.setTimeout(() => setActiveIndex(null), ANIMATION_MS);
   };
 
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setPerSlide(3);
+      else if (window.innerWidth >= 640) setPerSlide(2);
+      else setPerSlide(1);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const slides = useMemo(() => {
+    const chunks: string[][] = [];
+    for (let i = 0; i < images.length; i += perSlide) chunks.push(images.slice(i, i + perSlide));
+    return chunks;
+  }, [images, perSlide]);
+
+  useEffect(() => {
+    setIndex((prev) => Math.min(prev, Math.max(slides.length - 1, 0)));
+  }, [slides.length]);
+
   if (!images.length) return null;
 
   return (
     <div>
-      <div className="mx-auto max-w-4xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Visual Breakdown</p>
-        <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Before - After</h2>
+      <div className="relative">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Visual Breakdown</p>
+          <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Before - After</h2>
+        </div>
+        <div className="mt-4 flex justify-center gap-2 md:absolute md:right-0 md:top-0 md:mt-0">
+          <button
+            type="button"
+            onClick={() => setIndex((prev) => (prev - 1 + slides.length) % slides.length)}
+            className="rounded-full border border-border bg-card px-3 py-2 text-sm font-semibold"
+            aria-label="Previous before after image"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => setIndex((prev) => (prev + 1) % slides.length)}
+            className="rounded-full border border-border bg-card px-3 py-2 text-sm font-semibold"
+            aria-label="Next before after image"
+          >
+            →
+          </button>
+        </div>
       </div>
 
-      <div className="mt-6 overflow-x-auto pb-2">
-        <div className="flex w-max gap-4 pr-4 md:gap-6 md:pr-8">
-          {images.map((src, index) => (
-            <button
-              key={`${src}-${index}`}
-              type="button"
-              onClick={() => setActiveIndex(index)}
-              className="group relative block h-[280px] w-[68vw] shrink-0 overflow-hidden rounded-2xl border border-border bg-card text-left transition-transform duration-300 hover:-translate-y-1 sm:h-[360px] sm:w-[46vw] lg:h-[420px] lg:w-[31vw]"
-              aria-label={`Open image ${index + 1} in full screen`}
-            >
-              <img
-                src={src}
-                alt={`Gallery preview ${index + 1}`}
-                className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                loading="lazy"
-              />
-            </button>
+      <div className="mt-6 overflow-hidden">
+        <div className="flex transition-transform duration-700" style={{ transform: `translateX(-${index * 100}%)` }}>
+          {slides.map((slide, slideIndex) => (
+            <div key={slideIndex} className="w-full shrink-0">
+              <div className="grid gap-4 lg:grid-cols-3 md:gap-6 sm:grid-cols-2">
+                {slide.map((src, itemIndex) => {
+                  const globalIndex = slideIndex * perSlide + itemIndex;
+                  return (
+                    <button
+                      key={`${src}-${itemIndex}`}
+                      type="button"
+                      onClick={() => setActiveIndex(globalIndex)}
+                      className="group relative block h-[280px] overflow-hidden rounded-2xl border border-border bg-card text-left transition-transform duration-300 hover:-translate-y-1 sm:h-[360px] lg:h-[420px]"
+                      aria-label={`Open image ${globalIndex + 1} in full screen`}
+                    >
+                      <img
+                        src={src}
+                        alt={`Gallery preview ${globalIndex + 1}`}
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                        loading="lazy"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           ))}
         </div>
+      </div>
+
+      <div className="mt-4 flex justify-center gap-2">
+        {slides.map((_, dot) => (
+          <button
+            key={dot}
+            type="button"
+            onClick={() => setIndex(dot)}
+            className={`h-2.5 w-2.5 rounded-full transition ${dot === index ? 'bg-primary' : 'bg-muted'}`}
+            aria-label={`Go to before after slide ${dot + 1}`}
+          />
+        ))}
       </div>
 
       {activeIndex !== null && (

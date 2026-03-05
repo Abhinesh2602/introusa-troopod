@@ -18,15 +18,6 @@
   animation: deck-logo-scroll 34s linear infinite;
 }
 
-@keyframes deck-backed-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-66.666%); }
-}
-
-.deck-backed-scroll {
-  animation: deck-backed-scroll 38s linear infinite;
-}
-
 @keyframes audit-orbit {
   0% { transform: translate(-50%, -50%) rotate(0deg); }
   100% { transform: translate(-50%, -50%) rotate(360deg); }
