@@ -7,6 +7,7 @@ import MetaPixelTracker from "./components/MetaPixelTracker";
 import Index from "./pages/Index";
 import CaseStudies from "./pages/CaseStudies";
 import FounderV3 from "./pages/founderslander/FounderV3";
+import FounderLogosLanding from "./pages/founderslander/FounderLogosLanding";
 import FounderslanderThankYou from "./pages/founderslander/FounderslanderThankYou";
 import NotFound from "./pages/NotFound";
 import ProposalPage from "./proposals/ProposalPage";
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/founderslander" element={<FounderV3 />} />
+          <Route path="/founderpage" element={<FounderLogosLanding />} />
           <Route path="/founderslander/thankyou" element={<FounderslanderThankYou />} />
           <Route path="/deck" element={<DeckPage />} />
           <Route path="/proposal/:proposalSlug" element={<ProposalPage />} />
