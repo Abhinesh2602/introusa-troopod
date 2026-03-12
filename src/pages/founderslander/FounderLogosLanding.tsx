@@ -1,5 +1,6 @@
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 import "./founderslander.css";
 import "./founder-logos-landing.css";
 
@@ -202,14 +203,135 @@ const faqs = [
 
 const reviewHref = "#review";
 
+type LeadFormData = {
+  fullName: string;
+  email: string;
+  phone: string;
+  websiteUrl: string;
+  adSpend: string;
+};
+
+const initialLeadForm: LeadFormData = {
+  fullName: "",
+  email: "",
+  phone: "",
+  websiteUrl: "",
+  adSpend: "",
+};
+
+const adSpendOptions = [
+  "less than 5L",
+  "5L-10L",
+  "10L-30L",
+  "30L-50L",
+  "50L-1CR",
+  "1Cr+",
+];
+
 const delayStyle = (value: number): CSSProperties => ({
   animationDelay: `${value}s`,
 });
 
 export default function FounderLogosLanding() {
+  const navigate = useNavigate();
   const [openFaq, setOpenFaq] = useState(0);
-  const trackLead = () => {
-    window.fbq?.("track", "Lead");
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState<LeadFormData>(initialLeadForm);
+  const [formError, setFormError] = useState("");
+
+  useEffect(() => {
+    if (!isFormOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isFormOpen]);
+
+  const openLeadForm = () => {
+    setIsFormOpen(true);
+  };
+
+  const closeLeadForm = () => {
+    if (isSubmitting) return;
+    setIsFormOpen(false);
+    setFormError("");
+  };
+
+  const updateField = (field: keyof LeadFormData, value: string) => {
+    if (formError) {
+      setFormError("");
+    }
+
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const submitLead = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setFormError("");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[+\d][\d\s-]{6,19}$/;
+
+    if (!formData.fullName.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.websiteUrl.trim() || !formData.adSpend.trim()) {
+      setFormError("Please fill all fields.");
+      return;
+    }
+    if (!emailRegex.test(formData.email)) {
+      setFormError("Please enter a valid email.");
+      return;
+    }
+    if (!phoneRegex.test(formData.phone)) {
+      setFormError("Please enter a valid phone number.");
+      return;
+    }
+
+    let normalizedWebsite = formData.websiteUrl.trim();
+    if (!/^https?:\/\//i.test(normalizedWebsite)) {
+      normalizedWebsite = `https://${normalizedWebsite}`;
+    }
+
+    try {
+      new URL(normalizedWebsite);
+    } catch {
+      setFormError("Please enter a valid website URL.");
+      return;
+    }
+
+    const webhookUrl = import.meta.env.VITE_FOUNDERSLANDER_SHEET_WEBHOOK_URL as string | undefined;
+    if (!webhookUrl) {
+      setFormError("Submission endpoint is not configured.");
+      return;
+    }
+
+    const payload = {
+      ...formData,
+      websiteUrl: normalizedWebsite,
+      submittedAt: new Date().toISOString(),
+      source: "founderpage",
+      recipientEmail: "yashkhatri@pushstart.in",
+    };
+
+    setIsSubmitting(true);
+    try {
+      void fetch(webhookUrl, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }).catch(() => {
+        // Intentionally ignored to keep the UX non-blocking.
+      });
+
+      window.fbq?.("track", "Lead");
+      setFormData(initialLeadForm);
+      navigate("/founderslander/thankyou");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -218,9 +340,9 @@ export default function FounderLogosLanding() {
         <a href="/" className="fll-brand" aria-label="Troopod home">
           <img src={troopodLogo} alt="Troopod" className="fll-brand-mark" />
         </a>
-        <a href={reviewHref} className="fll-nav-btn" onClick={trackLead}>
+        <button type="button" className="fll-nav-btn" onClick={openLeadForm}>
           Get Free ROAS Review
-        </a>
+        </button>
       </nav>
 
       <main>
@@ -241,10 +363,10 @@ export default function FounderLogosLanding() {
               Your dev team cannot keep up. ROAS suffers. We fix what happens after the click in 24 hours.
             </p>
             <div className="fll-hero-actions">
-              <a href={reviewHref} className="fll-btn" onClick={trackLead}>
+              <button type="button" className="fll-btn" onClick={openLeadForm}>
                 Get My 20-Min ROAS Review - Free
                 <ArrowRight size={18} />
-              </a>
+              </button>
               <div className="fll-trust-row">
                 {["No pitch deck", "Pixels stay intact", "Results in 30-45 days"].map((item) => (
                   <span key={item} className="fll-trust-item">
@@ -451,10 +573,10 @@ export default function FounderLogosLanding() {
                 <div className="fll-cta-pill">20 minutes · No obligation</div>
                 <h3>Book Your ROAS Acceleration Review</h3>
                 <p>For Shopify D2C brands spending Rs10L-Rs50L/month on Meta.</p>
-                <a href={reviewHref} className="fll-btn fll-btn-block" onClick={trackLead}>
+                <button type="button" className="fll-btn fll-btn-block" onClick={openLeadForm}>
                   Get My Free Review Call
                   <ArrowRight size={18} />
-                </a>
+                </button>
                 <div className="fll-trust-row fll-trust-row-center">
                   {["No pitch", "Pixels intact", "Zero commitment"].map((item) => (
                     <span key={item} className="fll-trust-item">
@@ -562,10 +684,10 @@ export default function FounderLogosLanding() {
               <span className="gradient-purple-text">Then scale.</span>
             </h2>
             <p className="fll-final-copy">Free 20-minute review. Real answers. No obligation, no pitch.</p>
-            <a href={reviewHref} className="fll-btn" onClick={trackLead}>
+            <button type="button" className="fll-btn" onClick={openLeadForm}>
               Book My ROAS Review - Free
               <ArrowRight size={18} />
-            </a>
+            </button>
             <div className="fll-trust-row fll-trust-row-center fll-final-trust">
               {["Built for Shopify D2C", "Rs10L-Rs50L/mo spenders", "Results in 30-45 days"].map((item) => (
                 <span key={item} className="fll-trust-item">
@@ -585,6 +707,109 @@ export default function FounderLogosLanding() {
           <p className="fll-footer-note">© 2026 Troopod · Bengaluru, India · Growth x Execution for D2C Brands</p>
         </div>
       </footer>
+
+      {isFormOpen && (
+        <div className="fll-modal-wrap">
+          <button type="button" aria-label="Close form" onClick={closeLeadForm} className="fll-modal-overlay" />
+          <div className="fll-modal-card">
+            <h3 className="fll-modal-title">
+              Get My <span className="gradient-purple-text">20-Min Revenue Leak Review</span>
+            </h3>
+            <p className="fll-modal-copy">Fill this form to request your review.</p>
+
+            <form className="fll-modal-form" onSubmit={submitLead}>
+              <div>
+                <label htmlFor="fullName" className="fll-modal-label">
+                  Full Name
+                </label>
+                <input
+                  id="fullName"
+                  required
+                  value={formData.fullName}
+                  onChange={(e) => updateField("fullName", e.target.value)}
+                  className="fll-modal-input"
+                  placeholder="Your full name"
+                />
+              </div>
+
+              <div className="fll-modal-grid">
+                <div>
+                  <label htmlFor="email" className="fll-modal-label">
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => updateField("email", e.target.value)}
+                    className="fll-modal-input"
+                    placeholder="you@brand.com"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="phone" className="fll-modal-label">
+                    Phone no
+                  </label>
+                  <input
+                    id="phone"
+                    required
+                    value={formData.phone}
+                    onChange={(e) => updateField("phone", e.target.value)}
+                    className="fll-modal-input"
+                    placeholder="+91 98765 43210"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="websiteUrl" className="fll-modal-label">
+                  Website URL
+                </label>
+                <input
+                  id="websiteUrl"
+                  required
+                  value={formData.websiteUrl}
+                  onChange={(e) => updateField("websiteUrl", e.target.value)}
+                  className="fll-modal-input"
+                  placeholder="yourbrand.com"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="adSpend" className="fll-modal-label">
+                  Website ad spend per month
+                </label>
+                <select
+                  id="adSpend"
+                  required
+                  value={formData.adSpend}
+                  onChange={(e) => updateField("adSpend", e.target.value)}
+                  className="fll-modal-input"
+                >
+                  <option value="">Select ad spend range</option>
+                  {adSpendOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {formError && <p className="fll-modal-error">{formError}</p>}
+
+              <div className="fll-modal-actions">
+                <button type="button" onClick={closeLeadForm} className="fll-modal-cancel">
+                  Cancel
+                </button>
+                <button type="submit" disabled={isSubmitting} className="fll-modal-submit">
+                  {isSubmitting ? "Submitting..." : "Submit & Continue"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
