@@ -12,6 +12,7 @@ import FounderslanderThankYou from "./pages/founderslander/FounderslanderThankYo
 import NotFound from "./pages/NotFound";
 import ProposalPage from "./proposals/ProposalPage";
 import DeckPage from "./pages/deck/DeckPage";
+import AgencyLandingPage from "./pages/AgencyLandingPage";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ const App = () => (
           <Route path="/founderpage" element={<FounderLogosLanding />} />
           <Route path="/founderslander/thankyou" element={<FounderslanderThankYou />} />
           <Route path="/deck" element={<DeckPage />} />
+          <Route path="/agency" element={<AgencyLandingPage />} />
           <Route path="/proposal/:proposalSlug" element={<ProposalPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
