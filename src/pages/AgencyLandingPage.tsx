@@ -760,12 +760,12 @@ const AgencyLandingPage = () => {
                         style={{ gridTemplateColumns: '18% repeat(4, 1fr)' }}
                       >
                         {/* Header row */}
-                        <div className="py-5 md:py-6 pl-4 md:pl-6 pr-3 md:pr-4 font-medium text-foreground border-b border-border/50">Key Factors</div>
+                        <div className="py-5 md:py-6 pl-4 md:pl-6 pr-3 md:pr-4 font-medium text-foreground border-b text-center border-border/50">Key Factors</div>
                         <div className="py-5 md:py-6 px-3 md:px-4 pl-8 md:pl-10 font-semibold text-primary border-b border-primary/30">
                           TrooLaunch
                         </div>
                         {competitors.map((col) => (
-                          <div key={col} className="py-5 md:py-6 px-3 md:px-4 pl-8 md:pl-10 font-medium text-muted-foreground border-b border-border/50">
+                          <div key={col} className="py-5 md:py-6 px-3 md:px-4 pl-8 md:pl-10 font-medium text-muted-foreground border-b text-center border-border/50">
                             {col}
                           </div>
                         ))}
