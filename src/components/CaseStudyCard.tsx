@@ -206,7 +206,7 @@ const CaseStudyCard = ({
             )}
           </div>
 
-          <div className="bg-card border border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 md:w-[542px] md:shrink-0">
+          <div className="bg-card md:border md:border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 md:w-[542px] md:shrink-0">
             <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
             {testimonialAuthor && (
               <div className="flex items-center gap-3 pt-2 border-t border-border">
@@ -309,7 +309,7 @@ const CaseStudyCard = ({
             )}
 
             {testimonial && (
-              <div className="md:border-t md:border-border md:pt-6">
+              <div className="mt-0 md:border-t md:border-border md:pt-6">
                 <div className="bg-card rounded-lg p-6 md:p-8 flex flex-col gap-5 max-w-2xl mx-auto md:max-w-none md:w-full">
                   <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
                   {testimonialAuthor && (
