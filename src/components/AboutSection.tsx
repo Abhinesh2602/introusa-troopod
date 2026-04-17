@@ -71,14 +71,14 @@ const AboutSection = () => {
         </div>
 
         {/* Platform logos */}
-        <div className="mt-7 md:mt-10 text-center bg-background">
+        <div className="mt-7 md:mt-10 text-center bg-background pb-[25px]">
           <p className="text-sm font-medium text-muted-foreground tracking-widest uppercase" style={{ marginBottom: '25px' }}>
             Compatible with Modern Commerce Platforms
           </p>
           <div className="relative md:hidden overflow-hidden">
             <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-8 bg-gradient-to-r from-background to-transparent" />
             <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-8 bg-gradient-to-l from-background to-transparent" />
-            <div className="flex w-max gap-8 animate-mobile-logo-scroll">
+            <div className="flex w-max gap-8 animate-marquee">
               {[...platformLogos, ...platformLogos].map((platform, index) => (
                 <div
                   key={`${platform.name}-${index}`}

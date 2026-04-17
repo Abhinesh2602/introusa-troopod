@@ -83,12 +83,17 @@ export default {
           "0%, 100%": { "background-color": "hsl(var(--primary) / 0.1)" },
           "50%": { "background-color": "hsl(var(--primary) / 0.25)" },
         },
+        "marquee": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in-up": "fade-in-up 0.6s ease-out forwards",
         "glow": "glow 3s ease-in-out infinite",
+        "marquee": "marquee 30s linear infinite",
       },
     },
   },
