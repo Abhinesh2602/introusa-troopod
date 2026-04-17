@@ -62,7 +62,7 @@ const ShowcaseContent = ({ showcase }: { showcase: NonNullable<CaseStudyProps["s
           className="w-full h-full object-cover"
           controls
           playsInline
-          preload="none"
+          preload="metadata"
         />
       </div>
     );

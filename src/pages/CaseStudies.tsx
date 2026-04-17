@@ -31,6 +31,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/case-study-3-showcase.mov",
+      poster: "/videos/case-study-3-showcase.jpg",
       title: "Product Page Showcase",
     },
     outcome: "Significant improvements across key metrics within 30 days",
@@ -59,6 +60,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/case-study-1-showcase.mp4",
+      poster: "/videos/case-study-1-showcase.jpg",
       title: "Landing Page Showcase",
       position: "right" as const,
       aspectRatio: "9/16" as const,
@@ -77,6 +79,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/case-study-2-showcase.mp4",
+      poster: "/videos/case-study-2-showcase.jpg",
       title: "Landing Page Showcase",
       position: "right" as const,
       aspectRatio: "9/16" as const,
@@ -106,6 +109,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/case-study-4-showcase.mov",
+      poster: "/videos/case-study-4-showcase.jpg",
       title: "Landing Page Showcase",
       position: "right" as const,
       aspectRatio: "9/16" as const,
@@ -136,6 +140,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/Gataca.mp4",
+      poster: "/videos/Gataca.jpg",
       title: "Landing Page Showcase",
       position: "right" as const,
       aspectRatio: "9/16" as const,
@@ -166,6 +171,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/Bulbul.mp4",
+      poster: "/videos/Bulbul.jpg",
       title: "Product Page Showcase",
     },
     outcome: "Users stayed longer, explored more products, and dropped off less due to a faster, clearer, and more conversion-focused experience.",
@@ -194,6 +200,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/Damensch.mp4",
+      poster: "/videos/Damensch.jpg",
       title: "Landing Page Showcase",
       position: "right" as const,
       aspectRatio: "9/16" as const,
@@ -225,6 +232,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/Hoemlane.mp4",
+      poster: "/videos/Hoemlane.jpg",
       title: "Landing Page Showcase",
       position: "right" as const,
       aspectRatio: "9/16" as const,
@@ -254,6 +262,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/Nabhisutra.mp4",
+      poster: "/videos/Nabhisutra.jpg",
       title: "Landing Page Showcase",
       position: "right" as const,
       aspectRatio: "9/16" as const,
@@ -286,6 +295,7 @@ const caseStudies = [
     showcase: {
       type: "video" as const,
       src: "/videos/conscious chemist.mp4",
+      poster: "/videos/conscious chemist.jpg",
       title: "Landing Page Showcase",
     },
     outcome:
