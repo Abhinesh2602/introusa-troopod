@@ -284,8 +284,8 @@ const CaseStudyCard = ({
                       {metrics.map((metric, i) => (
                         <div
                           key={i}
-                          className={`bg-card rounded-lg p-5 text-center ${metrics.length === 3 && i === 2 ? 'col-span-2 md:col-span-1 justify-self-center' : ''} md:border md:border-border`}
-                          style={metrics.length === 3 && i === 2 ? { maxWidth: '160px' } : {}}
+                          className={`bg-card w-full rounded-lg p-5 text-center ${metrics.length === 3 && i === 2 ? 'col-span-2 md:col-span-1 justify-self-center' : ''} md:border md:border-border`}
+                          style={metrics.length === 3 && i === 2 ? {  } : {}}
                         >
                           <div className="flex items-center justify-center gap-1.5">
                             <p className="text-3xl md:text-4xl font-bold text-primary drop-shadow-[0_0_4px_hsl(262_83%_58%/0.15)]">
