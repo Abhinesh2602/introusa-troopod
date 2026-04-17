@@ -208,7 +208,7 @@ const CaseStudyCard = ({
 
           <div className="border-t border-border w-full" />
 
-          <div className="bg-card md:border md:border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 md:w-[542px] md:shrink-0">
+          <div className="bg-card md:border md:border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 mt-[15px] md:w-[542px] md:shrink-0">
             <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
             {testimonialAuthor && (
               <div className="flex items-center gap-3 pt-2 border-t border-border">
