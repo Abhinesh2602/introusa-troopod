@@ -65,7 +65,7 @@
   }
 
   .section-padding {
-    @apply px-6 md:px-12 lg:px-24 py-20 md:py-28 lg:py-32;
+    @apply px-6 md:px-12 lg:px-24 py-20 md:py-28 lg:py-16;
   }
 
   .section-padding-sm {

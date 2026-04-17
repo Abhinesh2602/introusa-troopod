@@ -33,11 +33,11 @@ const OptionsSection = () => {
           <table className="w-full min-w-[680px] border-collapse text-sm md:text-base">
             <thead className="bg-card">
               <tr className="border-b border-border/50">
-                <th className="text-left font-medium text-foreground py-4 md:py-6 pl-4 md:pl-6 pr-3 md:pr-4">Key Limitations</th>
+                <th className="text-left font-medium text-foreground py-3 md:py-4 pl-4 md:pl-6 pr-3 md:pr-4">Key Limitations</th>
                 {columns.map((col) => (
                   <th
                     key={col}
-                    className="text-center font-medium text-muted-foreground py-4 md:py-6 px-3 md:px-4 min-w-[160px]"
+                    className="text-center font-medium text-muted-foreground py-3 md:py-4 px-3 md:px-4 min-w-[160px]"
                   >
                     {col}
                   </th>
@@ -50,13 +50,13 @@ const OptionsSection = () => {
                   key={row.label}
                   className={i < rows.length - 1 ? "border-b border-border/50" : ""}
                 >
-                  <td className="py-4 md:py-6 pr-3 md:pr-4 font-medium text-foreground pl-4 md:pl-6">
+                  <td className="py-3 md:py-4 pr-3 md:pr-4 font-medium text-foreground pl-4 md:pl-6">
                     {row.label}
                   </td>
                   {row.values.map((val, j) => (
                     <td
                       key={j}
-                      className="py-4 md:py-6 px-3 md:px-4 text-center text-muted-foreground"
+                      className="py-3 md:py-4 px-3 md:px-4 text-center text-muted-foreground"
                     >
                       {val}
                     </td>

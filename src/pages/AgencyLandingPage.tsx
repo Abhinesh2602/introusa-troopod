@@ -131,6 +131,8 @@ const ProductCardsSection = () => {
 
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
+  const mouseStartX = useRef<number | null>(null);
+  const mouseStartY = useRef<number | null>(null);
   const swiped = useRef(false);
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -155,6 +157,30 @@ const ProductCardsSection = () => {
     touchStartY.current = null;
   };
 
+  const handleMouseDown = (e: React.MouseEvent) => {
+    mouseStartX.current = e.clientX;
+    mouseStartY.current = e.clientY;
+    swiped.current = false;
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (mouseStartX.current === null || mouseStartY.current === null || swiped.current) return;
+
+    const dx = e.clientX - mouseStartX.current;
+    const dy = e.clientY - mouseStartY.current;
+
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      swiped.current = true;
+      if (dx < 0) next();
+      else prev();
+    }
+  };
+
+  const handleMouseUp = () => {
+    mouseStartX.current = null;
+    mouseStartY.current = null;
+  };
+
   const items = [...productCards, ...productCards, ...productCards];
 
   const cardWidth = isMobile ? 300 : 540;
@@ -169,7 +195,7 @@ const ProductCardsSection = () => {
   const activeIndex = getRealIndex(current - offset);
 
   return (
-    <section className="section-padding overflow-x-clip relative" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
+    <section className="section-padding overflow-x-clip relative select-none cursor-grab active:cursor-grabbing" onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp} onMouseLeave={handleMouseUp}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-1/4 bottom-0 -z-10"
@@ -190,7 +216,7 @@ const ProductCardsSection = () => {
 
       <div className="relative">
         <div
-          className={`flex gap-4 sm:gap-6 ${isTransitioning ? "transition-transform duration-500 ease-in-out" : ""}`}
+          className={`flex items-stretch gap-4 sm:gap-6 ${isTransitioning ? "transition-transform duration-500 ease-in-out" : ""}`}
           style={{ transform: getTransform() }}
         >
           {items.map((card, i) => {
@@ -198,11 +224,11 @@ const ProductCardsSection = () => {
             return (
               <div
                 key={i}
-                className="flex-shrink-0"
+                className="flex-shrink-0 self-stretch"
                 style={{ width: cardWidth }}
               >
                 <div
-                  className={`bg-card rounded-2xl overflow-hidden ${isTransitioning ? "transition-all duration-500" : ""} ${
+                  className={`bg-card rounded-2xl overflow-hidden h-full flex flex-col ${isTransitioning ? "transition-all duration-500" : ""} ${
                     isActive
                       ? "opacity-100 scale-100 border border-primary/20 shadow-[0_30px_90px_-20px_hsl(262_83%_58%/0.35),0_0_0_1px_hsl(262_83%_58%/0.08)]"
                       : "opacity-40 scale-95 border border-border"
@@ -229,7 +255,7 @@ const ProductCardsSection = () => {
                       />
                     </div>
                   </div>
-                  <div className="p-6 sm:p-7 space-y-5">
+                  <div className="p-6 sm:p-7 space-y-5 flex flex-col flex-1">
                     <div>
                       <h3 className="text-xl font-semibold text-primary leading-snug">{card.title}</h3>
                       <p className="text-muted-foreground text-sm leading-relaxed mt-2">{card.description}</p>
