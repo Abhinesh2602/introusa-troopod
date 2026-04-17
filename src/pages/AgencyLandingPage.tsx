@@ -776,7 +776,7 @@ const AgencyLandingPage = () => {
                           const borderCls = isLast ? "" : "border-b border-border/40";
                           return (
                             <div key={row.label} className="contents">
-                              <div className={`py-5 md:py-6 pl-4 md:pl-6 pr-3 md:pr-4 font-medium text-foreground ${borderCls}`}>{row.label}</div>
+                              <div className={`py-5 md:py-6 pl-4 md:pl-6 pr-3 md:pr-4 text-center font-medium text-foreground ${borderCls}`}>{row.label}</div>
                               <div className={`py-5 md:py-6 px-3 md:px-4 text-center text-primary font-semibold ${isLast ? "" : "border-b border-primary/20"}`}>
                                 {row.values[3]}
                               </div>
