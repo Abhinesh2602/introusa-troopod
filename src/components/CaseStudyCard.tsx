@@ -30,6 +30,7 @@ interface CaseStudyProps {
     title?: string;
     position?: "center" | "right";
     aspectRatio?: "9/16" | "16/9";
+    poster?: string;
   };
   outcome: string;
   metrics: CaseStudyMetric[];
@@ -57,6 +58,7 @@ const ShowcaseContent = ({ showcase }: { showcase: NonNullable<CaseStudyProps["s
       <div className={`${isPortrait ? "w-full max-w-[280px] sm:max-w-[340px] aspect-[9/16] max-h-[420px]" : "aspect-video w-full max-w-3xl"} rounded-lg overflow-hidden border border-border`}>
         <video
           src={showcase.src}
+          poster={showcase.poster}
           className="w-full h-full object-cover"
           controls
           playsInline
@@ -280,7 +282,7 @@ const CaseStudyCard = ({
                       </div>
                     </div>
                   ) : (
-                    <div className={`grid gap-4 ${metrics.length === 3 ? 'md:[grid-template-columns:repeat(auto-fit,minmax(160px,1fr))] [grid-template-columns:1fr_1fr]' : '[grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]'} ${metrics.length === 3 ? 'justify-items-center' : ''}`}>
+                    <div className={`grid gap-4 ${metrics.length === 3 ? 'md:[grid-template-columns:repeat(auto-fit,minmax(160px,1fr))] [grid-template-columns:1fr_1fr]' : '[grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]'} ${metrics.length === 3 ? 'justify-items-center' : ''} mt-[10px]`}>
                       {metrics.map((metric, i) => (
                         <div
                           key={i}
