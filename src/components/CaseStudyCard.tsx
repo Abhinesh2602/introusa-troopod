@@ -246,7 +246,7 @@ const CaseStudyCard = ({
         </div>
       ) : (
         <div className="flex flex-col items-center -mt-2 md:grid md:grid-cols-1 md:gap-8">
-          <div className="w-full max-w-4xl space-y-6 md:space-y-8">
+          <div className="w-full max-w-4xl md:space-y-8">
             <div>
               <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
                 Outcome
