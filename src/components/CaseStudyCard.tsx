@@ -179,7 +179,7 @@ const CaseStudyCard = ({
             </div>
 
             {metrics.length > 0 && (
-              <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]">
+              <div className="grid gap-2 md:gap-3 [grid-template-columns:repeat(auto-fit,minmax(160px,1fr))] md:justify-start">
                 {metrics.map((metric, i) => (
                   <div
                     key={i}
@@ -206,9 +206,9 @@ const CaseStudyCard = ({
             )}
           </div>
 
-          <div className="border-t border-border w-full" />
+          <div className="border-t border-border w-full mt-[15px] mb-[15px] md:hidden" />
 
-          <div className="bg-card md:border md:border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 mt-[15px] md:w-[542px] md:shrink-0">
+          <div className="bg-card md:border md:border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 md:w-[542px] md:shrink-0">
             <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
             {testimonialAuthor && (
               <div className="flex items-center gap-3 pt-2 border-t border-border">
