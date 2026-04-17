@@ -167,9 +167,9 @@ const CaseStudyCard = ({
         )}
       </div>
 
-      {/* Outcome + Metrics + Testimonial (always full width) */}
-      <div className={testimonial ? "grid grid-cols-1 md:flex md:items-center md:gap-8 -mt-2" : "-mt-2"}>
-        <div className={testimonial ? "space-y-8 md:flex-1 md:min-w-0" : "space-y-8"}>
+      {/* Outcome + Metrics + Testimonial (wrapped and centered) */}
+      <div className="flex flex-col items-center -mt-2">
+        <div className="w-full max-w-4xl space-y-6">
           <div>
             <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
               Outcome
@@ -179,7 +179,7 @@ const CaseStudyCard = ({
 
           {metrics.length > 0 && (
             metrics.length === 1 ? (
-              <div className="flex">
+              <div className="flex justify-center">
                 <div className="bg-card border border-border rounded-lg p-5 text-center w-full max-w-[268px]">
                   <div className="flex items-center justify-center gap-1.5">
                     <p className="text-3xl md:text-4xl font-bold text-primary drop-shadow-[0_0_4px_hsl(262_83%_58%/0.15)]">
@@ -225,47 +225,47 @@ const CaseStudyCard = ({
               </div>
             )
           )}
-        </div>
 
-        {testimonial && (
-          <div className="bg-card border border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 md:w-[542px] md:shrink-0">
-            <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
-            {testimonialAuthor && (
-              <div className="flex items-center gap-3 pt-2 border-t border-border">
-                {testimonialAuthor.photo && (
-                  <img
-                    src={testimonialAuthor.photo}
-                    alt={testimonialAuthor.name}
-                    className="w-12 h-12 rounded-full object-cover border-2 border-primary/30"
-                  />
-                )}
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-foreground">{testimonialAuthor.name}</p>
-                  {testimonialAuthor.position && (
-                    <p className="text-xs text-muted-foreground">{testimonialAuthor.position}</p>
+          {testimonial && (
+            <div className="bg-card border border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 max-w-2xl mx-auto">
+              <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
+              {testimonialAuthor && (
+                <div className="flex items-center gap-3 pt-2 border-t border-border">
+                  {testimonialAuthor.photo && (
+                    <img
+                      src={testimonialAuthor.photo}
+                      alt={testimonialAuthor.name}
+                      className="w-12 h-12 rounded-full object-cover border-2 border-primary/30"
+                    />
                   )}
-                </div>
-                {testimonialAuthor.companyLogo && (
-                  testimonialAuthor.companyLogoWhiteBg ? (
-                    <div className="bg-white rounded-sm px-2 py-1">
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-foreground">{testimonialAuthor.name}</p>
+                    {testimonialAuthor.position && (
+                      <p className="text-xs text-muted-foreground">{testimonialAuthor.position}</p>
+                    )}
+                  </div>
+                  {testimonialAuthor.companyLogo && (
+                    testimonialAuthor.companyLogoWhiteBg ? (
+                      <div className="bg-white rounded-sm px-2 py-1">
+                        <img
+                          src={testimonialAuthor.companyLogo}
+                          alt="Company"
+                          className="h-6 object-contain"
+                        />
+                      </div>
+                    ) : (
                       <img
                         src={testimonialAuthor.companyLogo}
                         alt="Company"
                         className="h-6 object-contain"
                       />
-                    </div>
-                  ) : (
-                    <img
-                      src={testimonialAuthor.companyLogo}
-                      alt="Company"
-                      className="h-6 object-contain"
-                    />
-                  )
-                )}
-              </div>
-            )}
-          </div>
-        )}
+                    )
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
