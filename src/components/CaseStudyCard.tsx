@@ -206,6 +206,8 @@ const CaseStudyCard = ({
             )}
           </div>
 
+          <div className="border-t border-border w-full" />
+
           <div className="bg-card md:border md:border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 md:w-[542px] md:shrink-0">
             <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
             {testimonialAuthor && (
@@ -256,7 +258,7 @@ const CaseStudyCard = ({
 
             {metrics.length > 0 && (
               <>
-                <div className="border-t border-border pt-6 md:border-0 md:pt-0">
+                <div className="md:border-t md:border-border md:pt-6">
                   {metrics.length === 1 ? (
                     <div className="flex justify-center md:justify-start">
                       <div className="bg-card rounded-lg p-5 text-center w-full max-w-[268px] md:border md:border-border">
