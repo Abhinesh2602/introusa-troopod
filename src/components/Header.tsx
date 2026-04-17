@@ -104,13 +104,13 @@ const Header = () => {
             <div className="flex flex-col">
               <button
                 onClick={() => setMobileDropdownOpen(!mobileDropdownOpen)}
-                className="flex items-center justify-between px-4 py-3 text-sm font-medium text-foreground rounded-lg hover:bg-secondary transition-colors"
+                className="flex items-center justify-between px-4 py-3 text-sm font-medium text-foreground rounded-lg"
               >
                 Solutions
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${mobileDropdownOpen ? "rotate-180" : ""}`} />
               </button>
               {mobileDropdownOpen && (
-                <div className="flex flex-col bg-secondary rounded-lg ml-2 mt-1 overflow-hidden">
+                <div className="flex flex-col ml-2 mt-1 overflow-hidden">
                   <a
                     href="/#solutions"
                     onClick={() => {
@@ -119,7 +119,7 @@ const Header = () => {
                       const el = document.getElementById("solutions");
                       if (el) el.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="px-4 py-2.5 text-sm text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+                    className="px-4 py-2.5 text-sm text-foreground transition-colors"
                   >
                     Brands
                   </a>
@@ -129,23 +129,20 @@ const Header = () => {
                       setMobileOpen(false);
                       setMobileDropdownOpen(false);
                     }}
-                    className="px-4 py-2.5 text-sm text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+                    className="px-4 py-2.5 text-sm text-foreground transition-colors"
                   >
                     Agencies
-                  </Link>
-                  <Link
-                    to="/case-studies"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      setMobileDropdownOpen(false);
-                    }}
-                    className="px-4 py-2.5 text-sm text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
-                  >
-                    Case Studies
                   </Link>
                 </div>
               )}
             </div>
+            <Link
+              to="/case-studies"
+              onClick={() => setMobileOpen(false)}
+              className="px-4 py-3 text-sm font-medium text-foreground rounded-lg hover:bg-secondary transition-colors"
+            >
+              Case Studies
+            </Link>
             <a
               href="mailto:nj@troopod.io"
               onClick={() => setMobileOpen(false)}
