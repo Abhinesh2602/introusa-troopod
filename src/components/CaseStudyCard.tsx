@@ -309,7 +309,7 @@ const CaseStudyCard = ({
             )}
 
             {testimonial && (
-              <div className="border-t border-border pt-6 md:border-0 md:pt-0">
+              <div className="md:border-t md:border-border md:pt-6">
                 <div className="bg-card rounded-lg p-6 md:p-8 flex flex-col gap-5 max-w-2xl mx-auto md:max-w-none md:w-full">
                   <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
                   {testimonialAuthor && (
