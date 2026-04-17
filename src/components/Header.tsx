@@ -73,7 +73,7 @@ const Header = () => {
             Case Studies
           </Link>
           <a
-            href="mailto:hello@troopod.io"
+            href="mailto:nj@troopod.io"
             className="hidden md:inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
           >
             Tell us about your brand
@@ -114,7 +114,7 @@ const Header = () => {
               Case Studies
             </Link>
             <a
-              href="mailto:hello@troopod.io"
+              href="mailto:nj@troopod.io"
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
             >
