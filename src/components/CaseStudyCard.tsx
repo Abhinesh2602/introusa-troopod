@@ -167,52 +167,105 @@ const CaseStudyCard = ({
         )}
       </div>
 
-      {/* Outcome + Metrics + Testimonial (wrapped and centered) */}
-      <div className="flex flex-col items-center -mt-2">
-        <div className="w-full max-w-4xl space-y-6">
-          <div>
-            <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
-              Outcome
-            </h4>
-            <p className="text-primary font-medium text-lg whitespace-pre-line">{outcome}</p>
+      {/* Outcome + Metrics + Testimonial (mobile: wrapped and centered, desktop: original layout) */}
+      {testimonial ? (
+        <div className="grid grid-cols-1 md:flex md:items-center md:gap-8 -mt-2">
+          <div className="space-y-8 md:flex-1 md:min-w-0">
+            <div>
+              <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
+                Outcome
+              </h4>
+              <p className="text-primary font-medium text-lg whitespace-pre-line">{outcome}</p>
+            </div>
+
+            {metrics.length > 0 && (
+              <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]">
+                {metrics.map((metric, i) => (
+                  <div
+                    key={i}
+                    className="bg-card border border-border rounded-lg p-5 text-center"
+                  >
+                    <div className="flex items-center justify-center gap-1.5">
+                      <p className="text-3xl md:text-4xl font-bold text-primary drop-shadow-[0_0_4px_hsl(262_83%_58%/0.15)]">
+                        {metric.value}
+                      </p>
+                      {!metric.hideArrow && (
+                        metric.arrowDown ? (
+                          <ArrowDown className="text-red-400" size={22} strokeWidth={2.5} />
+                        ) : (
+                          <ArrowUp className="text-green-400" size={22} strokeWidth={2.5} />
+                        )
+                      )}
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {metric.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          {metrics.length > 0 && (
-            <>
-              <div className="border-t border-border pt-6">
-                {metrics.length === 1 ? (
-                  <div className="flex justify-center">
-                    <div className="bg-card rounded-lg p-5 text-center w-full max-w-[268px]">
-                      <div className="flex items-center justify-center gap-1.5">
-                        <p className="text-3xl md:text-4xl font-bold text-primary drop-shadow-[0_0_4px_hsl(262_83%_58%/0.15)]">
-                          {metrics[0].value}
-                        </p>
-                        {!metrics[0].hideArrow && (
-                          metrics[0].arrowDown ? (
-                            <ArrowDown className="text-red-400" size={22} strokeWidth={2.5} />
-                          ) : (
-                            <ArrowUp className="text-green-400" size={22} strokeWidth={2.5} />
-                          )
-                        )}
-                      </div>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {metrics[0].label}
-                      </p>
+          <div className="bg-card border border-border rounded-lg p-6 md:p-8 flex flex-col gap-5 md:w-[542px] md:shrink-0">
+            <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
+            {testimonialAuthor && (
+              <div className="flex items-center gap-3 pt-2 border-t border-border">
+                {testimonialAuthor.photo && (
+                  <img
+                    src={testimonialAuthor.photo}
+                    alt={testimonialAuthor.name}
+                    className="w-12 h-12 rounded-full object-cover border-2 border-primary/30"
+                  />
+                )}
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-semibold text-foreground">{testimonialAuthor.name}</p>
+                  {testimonialAuthor.position && (
+                    <p className="text-xs text-muted-foreground">{testimonialAuthor.position}</p>
+                  )}
+                </div>
+                {testimonialAuthor.companyLogo && (
+                  testimonialAuthor.companyLogoWhiteBg ? (
+                    <div className="bg-white rounded-sm px-2 py-1">
+                      <img
+                        src={testimonialAuthor.companyLogo}
+                        alt="Company"
+                        className="h-6 object-contain"
+                      />
                     </div>
-                  </div>
-                ) : (
-                  <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]">
-                    {metrics.map((metric, i) => (
-                      <div
-                        key={i}
-                        className="bg-card rounded-lg p-5 text-center"
-                      >
+                  ) : (
+                    <img
+                      src={testimonialAuthor.companyLogo}
+                      alt="Company"
+                      className="h-6 object-contain"
+                    />
+                  )
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col items-center -mt-2 md:grid md:grid-cols-1 md:gap-8">
+          <div className="w-full max-w-4xl space-y-6 md:space-y-8">
+            <div>
+              <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
+                Outcome
+              </h4>
+              <p className="text-primary font-medium text-lg whitespace-pre-line">{outcome}</p>
+            </div>
+
+            {metrics.length > 0 && (
+              <>
+                <div className="border-t border-border pt-6 md:border-0 md:pt-0">
+                  {metrics.length === 1 ? (
+                    <div className="flex justify-center md:justify-start">
+                      <div className="bg-card rounded-lg p-5 text-center w-full max-w-[268px] md:border md:border-border">
                         <div className="flex items-center justify-center gap-1.5">
                           <p className="text-3xl md:text-4xl font-bold text-primary drop-shadow-[0_0_4px_hsl(262_83%_58%/0.15)]">
-                            {metric.value}
+                            {metrics[0].value}
                           </p>
-                          {!metric.hideArrow && (
-                            metric.arrowDown ? (
+                          {!metrics[0].hideArrow && (
+                            metrics[0].arrowDown ? (
                               <ArrowDown className="text-red-400" size={22} strokeWidth={2.5} />
                             ) : (
                               <ArrowUp className="text-green-400" size={22} strokeWidth={2.5} />
@@ -220,59 +273,85 @@ const CaseStudyCard = ({
                           )}
                         </div>
                         <p className="text-sm text-muted-foreground mt-1">
-                          {metric.label}
+                          {metrics[0].label}
                         </p>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </>
-          )}
-
-          {testimonial && (
-            <div className="border-t border-border pt-6">
-              <div className="bg-card rounded-lg p-6 md:p-8 flex flex-col gap-5 max-w-2xl mx-auto">
-                <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
-                {testimonialAuthor && (
-                  <div className="flex items-center gap-3 pt-2 border-t border-border">
-                    {testimonialAuthor.photo && (
-                      <img
-                        src={testimonialAuthor.photo}
-                        alt={testimonialAuthor.name}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-primary/30"
-                      />
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-foreground">{testimonialAuthor.name}</p>
-                      {testimonialAuthor.position && (
-                        <p className="text-xs text-muted-foreground">{testimonialAuthor.position}</p>
-                      )}
                     </div>
-                    {testimonialAuthor.companyLogo && (
-                      testimonialAuthor.companyLogoWhiteBg ? (
-                        <div className="bg-white rounded-sm px-2 py-1">
+                  ) : (
+                    <div className={`grid gap-4 ${metrics.length === 3 ? 'md:[grid-template-columns:repeat(auto-fit,minmax(160px,1fr))] [grid-template-columns:1fr_1fr]' : '[grid-template-columns:repeat(auto-fit,minmax(160px,1fr))]'} ${metrics.length === 3 ? 'justify-items-center' : ''}`}>
+                      {metrics.map((metric, i) => (
+                        <div
+                          key={i}
+                          className={`bg-card rounded-lg p-5 text-center ${metrics.length === 3 && i === 2 ? 'col-span-2 md:col-span-1 justify-self-center' : ''} md:border md:border-border`}
+                          style={metrics.length === 3 && i === 2 ? { maxWidth: '160px' } : {}}
+                        >
+                          <div className="flex items-center justify-center gap-1.5">
+                            <p className="text-3xl md:text-4xl font-bold text-primary drop-shadow-[0_0_4px_hsl(262_83%_58%/0.15)]">
+                              {metric.value}
+                            </p>
+                            {!metric.hideArrow && (
+                              metric.arrowDown ? (
+                                <ArrowDown className="text-red-400" size={22} strokeWidth={2.5} />
+                              ) : (
+                                <ArrowUp className="text-green-400" size={22} strokeWidth={2.5} />
+                              )
+                            )}
+                          </div>
+                          <p className="text-sm text-muted-foreground mt-1">
+                            {metric.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+
+            {testimonial && (
+              <div className="border-t border-border pt-6 md:border-0 md:pt-0">
+                <div className="bg-card rounded-lg p-6 md:p-8 flex flex-col gap-5 max-w-2xl mx-auto md:max-w-none md:w-full">
+                  <p className="text-secondary-foreground leading-relaxed italic">{testimonial}</p>
+                  {testimonialAuthor && (
+                    <div className="flex items-center gap-3 pt-2 border-t border-border">
+                      {testimonialAuthor.photo && (
+                        <img
+                          src={testimonialAuthor.photo}
+                          alt={testimonialAuthor.name}
+                          className="w-12 h-12 rounded-full object-cover border-2 border-primary/30"
+                        />
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-foreground">{testimonialAuthor.name}</p>
+                        {testimonialAuthor.position && (
+                          <p className="text-xs text-muted-foreground">{testimonialAuthor.position}</p>
+                        )}
+                      </div>
+                      {testimonialAuthor.companyLogo && (
+                        testimonialAuthor.companyLogoWhiteBg ? (
+                          <div className="bg-white rounded-sm px-2 py-1">
+                            <img
+                              src={testimonialAuthor.companyLogo}
+                              alt="Company"
+                              className="h-6 object-contain"
+                            />
+                          </div>
+                        ) : (
                           <img
                             src={testimonialAuthor.companyLogo}
                             alt="Company"
                             className="h-6 object-contain"
                           />
-                        </div>
-                      ) : (
-                        <img
-                          src={testimonialAuthor.companyLogo}
-                          alt="Company"
-                          className="h-6 object-contain"
-                        />
-                      )
-                    )}
-                  </div>
-                )}
+                        )
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
