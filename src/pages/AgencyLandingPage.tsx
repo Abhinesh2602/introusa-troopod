@@ -496,8 +496,7 @@ const AgencyLandingPage = () => {
         </section>
 
         {/* Section 01b — Task Showcase (no title) */}
-        <div className="w-full h-px bg-border" />
-        <section className="section-padding overflow-hidden">
+        <section className="pt-2 pb-14 md:pt-4 md:pb-20 overflow-hidden">
           <div>
             <div
               className="flex gap-6 w-max animate-marquee"
@@ -536,28 +535,28 @@ const AgencyLandingPage = () => {
                         />
                       </div>
                     </div>
-                    <div className="p-5 sm:p-6 flex items-center gap-4 flex-1">
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-lg sm:text-xl font-semibold text-primary leading-snug">
-                          {card.title}
-                        </h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed mt-2">
-                          {card.description}
-                        </p>
-                      </div>
-                      <div className="flex-shrink-0 h-14 w-28 sm:h-16 sm:w-32 rounded-lg bg-white flex items-center justify-center p-3 overflow-hidden">
-                        {logoSrc ? (
-                          <img
-                            src={logoSrc}
-                            alt={brandName}
-                            className={`max-w-full max-h-full object-contain ${brandName === "Martin Monroe" ? "scale-[2.2] translate-y-2" : ""}`}
-                          />
-                        ) : (
-                          <span className="font-mono font-bold tracking-wider flex items-baseline gap-0.5">
-                            <span className="text-[#1a1a2e]/60 text-xs tracking-[3px]">NJ</span>
-                            <span className="text-[#1a1a2e] text-2xl">RAMS</span>
-                          </span>
-                        )}
+                    <div className="p-5 sm:p-6 flex flex-col flex-1">
+                      <h3 className="text-sm sm:text-base font-semibold text-primary leading-snug whitespace-nowrap">
+                        {card.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed mt-2">
+                        {card.description}
+                      </p>
+                      <div className="flex justify-end mt-3">
+                        <div className="flex-shrink-0 h-7 w-14 sm:h-8 sm:w-16 rounded-md bg-white flex items-center justify-center p-1.5 overflow-hidden">
+                          {logoSrc ? (
+                            <img
+                              src={logoSrc}
+                              alt={brandName}
+                              className={`max-w-full max-h-full object-contain ${brandName === "Martin Monroe" ? "scale-[2.2] translate-y-1" : ""}`}
+                            />
+                          ) : (
+                            <span className="font-mono font-bold tracking-wider flex items-baseline gap-0.5">
+                              <span className="text-[#1a1a2e]/60 text-[8px] tracking-[2px]">NJ</span>
+                              <span className="text-[#1a1a2e] text-sm">RAMS</span>
+                            </span>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -567,8 +566,9 @@ const AgencyLandingPage = () => {
           </div>
         </section>
 
-        {/* Section 02 — Problem */}
         <div className="w-full h-px bg-border" />
+
+        {/* Section 02 — Problem */}
         <section className="section-padding">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-center leading-tight tracking-tight">
