@@ -9,14 +9,15 @@ import anomalyWebpage from "@/assets/webpages/anomaly-webpage-2.png";
 import flexproWebpage from "@/assets/webpages/flexpro-meals-webpage.png";
 import wondercowWebpage from "@/assets/webpages/wondercow-webpage.png";
 import ericAvatar from "@/assets/clients/martin-monroe.png";
+import shopifyLogo from "@/assets/shopify/shopify-logo.png";
 import ronakAvatar from "@/assets/clients/ronak-shah.png";
 import joshAvatar from "@/assets/clients/josh-pasour.png";
 
 const trustLogos = [
-  { name: "Martin Monroe", src: martinMonroeLogo, type: "image" as const, scale: "scale-[2.2] translate-y-1" },
-  { name: "NJRAMs", src: null, type: "njrams" as const },
   { name: "Obvi", src: obviLogo, type: "image" as const },
   { name: "Essor", src: essorLogo, type: "image" as const },
+  { name: "Martin Monroe", src: martinMonroeLogo, type: "image" as const, scale: "scale-[2.2] translate-y-1" },
+  { name: "NJRAMs", src: null, type: "njrams" as const },
 ];
 
 const problems = [
@@ -420,7 +421,13 @@ const AgencyLandingPage = () => {
             </h1>
 
             <p className="text-muted-foreground text-lg md:text-xl lg:text-2xl max-w-3xl mt-6">
-              Built for performance marketing agencies running high-velocity campaigns and constant creative testing
+              Built for{" "}
+              <img
+                src={shopifyLogo}
+                alt="Shopify"
+                className="inline-block h-[1em] align-[-0.15em] mx-1"
+              />{" "}
+              performance marketing agencies running high-velocity campaigns and constant creative testing
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 mt-8">
@@ -484,6 +491,78 @@ const AgencyLandingPage = () => {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 01b — Task Showcase (no title) */}
+        <div className="w-full h-px bg-border" />
+        <section className="section-padding overflow-hidden">
+          <div>
+            <div
+              className="flex gap-6 w-max animate-marquee"
+              style={{ animationDuration: "60s" }}
+            >
+              {[...productCards, ...productCards, ...productCards, ...productCards].map((card, i) => {
+                const brandName = card.author.split(", ")[1];
+                const brandLogoMap: Record<string, string | null> = {
+                  "Obvi": obviLogo,
+                  "Martin Monroe": martinMonroeLogo,
+                  "NJRAMS": null,
+                };
+                const logoSrc = brandLogoMap[brandName];
+                return (
+                  <div
+                    key={`${card.domain}-${i}`}
+                    className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col flex-shrink-0 w-[300px] sm:w-[340px] md:w-[362px]"
+                  >
+                    <div className="w-full aspect-[16/10] bg-gradient-to-b from-secondary to-background overflow-hidden flex flex-col flex-shrink-0">
+                      <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border/60 bg-background/40 backdrop-blur-sm flex-shrink-0">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+                        <div className="flex-1 flex justify-center">
+                          <span className="text-[10px] sm:text-[11px] text-muted-foreground font-mono tracking-wide bg-secondary/70 px-3 py-0.5 rounded-md">
+                            {card.domain}
+                          </span>
+                        </div>
+                        <span className="w-10" />
+                      </div>
+                      <div className="flex-1 overflow-hidden">
+                        <img
+                          src={card.image}
+                          alt={card.imageAlt}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                    <div className="p-5 sm:p-6 flex items-center gap-4 flex-1">
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-lg sm:text-xl font-semibold text-primary leading-snug">
+                          {card.title}
+                        </h3>
+                        <p className="text-muted-foreground text-sm leading-relaxed mt-2">
+                          {card.description}
+                        </p>
+                      </div>
+                      <div className="flex-shrink-0 h-14 w-28 sm:h-16 sm:w-32 rounded-lg bg-white flex items-center justify-center p-3 overflow-hidden">
+                        {logoSrc ? (
+                          <img
+                            src={logoSrc}
+                            alt={brandName}
+                            className={`max-w-full max-h-full object-contain ${brandName === "Martin Monroe" ? "scale-[2.2] translate-y-2" : ""}`}
+                          />
+                        ) : (
+                          <span className="font-mono font-bold tracking-wider flex items-baseline gap-0.5">
+                            <span className="text-[#1a1a2e]/60 text-xs tracking-[3px]">NJ</span>
+                            <span className="text-[#1a1a2e] text-2xl">RAMS</span>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

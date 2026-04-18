@@ -251,7 +251,7 @@ const CaseStudyCard = ({
         </div>
       ) : (
         <div className="flex flex-col items-center -mt-2 md:grid md:grid-cols-1 md:gap-8">
-          <div className="w-full max-w-4xl md:space-y-8">
+          <div className="w-full max-w-4xl space-y-6 md:space-y-8">
             <div>
               <h4 className="text-sm font-medium text-muted-foreground uppercase tracking-wide mb-3">
                 Outcome
@@ -264,7 +264,7 @@ const CaseStudyCard = ({
                 <div className="md:border-t md:border-border md:pt-6">
                   {metrics.length === 1 ? (
                     <div className="flex justify-center md:justify-start">
-                      <div className="bg-card rounded-lg p-5 text-center w-full max-w-[268px] md:border md:border-border">
+                      <div className="bg-card border border-border rounded-lg p-5 text-center w-full">
                         <div className="flex items-center justify-center gap-1.5">
                           <p className="text-3xl md:text-4xl font-bold text-primary drop-shadow-[0_0_4px_hsl(262_83%_58%/0.15)]">
                             {metrics[0].value}
