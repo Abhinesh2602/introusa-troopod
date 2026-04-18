@@ -413,7 +413,7 @@ const AgencyLandingPage = () => {
       <Header />
       <main className="pt-16 overflow-x-clip">
         {/* Section 01 — Hero */}
-        <section className="section-padding text-center">
+        <section className="px-6 md:px-12 lg:px-24 pt-20 md:pt-28 lg:pt-16 pb-8 md:pb-10 text-center">
           <div className="max-w-6xl mx-auto flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
               From design to live in{" "}
@@ -498,10 +498,7 @@ const AgencyLandingPage = () => {
         {/* Section 01b — Task Showcase (no title) */}
         <section className="pt-2 pb-14 md:pt-4 md:pb-20 overflow-hidden">
           <div>
-            <div
-              className="flex gap-6 w-max animate-marquee"
-              style={{ animationDuration: "60s" }}
-            >
+            <div className="flex gap-6 w-max animate-marquee-reverse">
               {[...productCards, ...productCards, ...productCards, ...productCards].map((card, i) => {
                 const brandName = card.author.split(", ")[1];
                 const brandLogoMap: Record<string, string | null> = {
