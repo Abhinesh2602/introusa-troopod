@@ -120,7 +120,7 @@
 }
 
 .animate-marquee {
-  animation: marquee 15s linear infinite;
+  animation: marquee 21.43s linear infinite;
 }
 
 @keyframes marquee-reverse {
@@ -129,5 +129,5 @@
 }
 
 .animate-marquee-reverse {
-  animation: marquee-reverse 15s linear infinite;
+  animation: marquee-reverse 21.43s linear infinite;
 }
