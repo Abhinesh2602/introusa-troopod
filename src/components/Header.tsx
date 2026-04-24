@@ -74,10 +74,10 @@ const Header = () => {
             Case Studies
           </Link>
           <a
-            href="mailto:nj@troopod.io"
+            href="https://calendly.com/nj-troopod/troopod-demo"
             className="hidden md:inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
           >
-            Tell us about your brand
+            Book a Demo
           </a>
           {/* Mobile hamburger */}
           <button
@@ -144,11 +144,11 @@ const Header = () => {
               Case Studies
             </Link>
             <a
-              href="mailto:nj@troopod.io"
+              href="https://calendly.com/nj-troopod/troopod-demo"
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              Tell us about your brand
+              Book a Demo
             </a>
           </nav>
         </div>

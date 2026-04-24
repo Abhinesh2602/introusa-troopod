@@ -432,10 +432,10 @@ const AgencyLandingPage = () => {
 
             <div className="flex flex-col sm:flex-row items-center gap-4 mt-8">
               <a
-                href="mailto:nj@troopod.io"
+                href="https://calendly.com/nj-troopod/troopod-demo"
                 className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-8 py-4 text-base font-medium hover:opacity-90 transition-opacity"
               >
-                Go Live in 24 hrs
+                Book a Demo
               </a>
               <a
                 href="#how-it-works"
@@ -920,17 +920,17 @@ const AgencyLandingPage = () => {
         <section className="section-padding text-center">
           <div className="max-w-6xl mx-auto">
             <p className="text-xl md:text-2xl lg:text-3xl font-medium leading-relaxed mb-4">
-              Send your brief. Go Live with your ideas today :)
+              Send your brief. Book a demo with your ideas today :)
             </p>
             <p className="text-muted-foreground text-sm md:text-base mb-10">
               No contracts. No onboarding delays. Just fast execution.
             </p>
 
             <a
-              href="mailto:nj@troopod.io"
+              href="https://calendly.com/nj-troopod/troopod-demo"
               className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-8 py-4 text-base font-medium hover:opacity-90 transition-opacity"
             >
-              Go Live today
+              Book a Demo
             </a>
           </div>
         </section>

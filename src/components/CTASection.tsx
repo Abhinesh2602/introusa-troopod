@@ -23,10 +23,10 @@ const CTASection = () => {
         </p>
 
         <a
-          href="mailto:nj@troopod.io"
+          href="https://calendly.com/nj-troopod/troopod-demo"
           className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-medium hover:opacity-90 transition-opacity"
         >
-          Tell us about your brand
+          Book a Demo
         </a>
       </div>
 
