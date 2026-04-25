@@ -24,6 +24,7 @@ const CTASection = () => {
 
         <a
           href="https://calendly.com/nj-troopod/troopod-demo"
+          target="_blank"
           className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base font-medium hover:opacity-90 transition-opacity"
         >
           Book a Demo

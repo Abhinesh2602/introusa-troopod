@@ -433,6 +433,7 @@ const AgencyLandingPage = () => {
             <div className="flex flex-col sm:flex-row items-center gap-4 mt-8">
               <a
                 href="https://calendly.com/nj-troopod/troopod-demo"
+                target="_blank"
                 className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-8 py-4 text-base font-medium hover:opacity-90 transition-opacity"
               >
                Go Live in 24 hrs
@@ -928,6 +929,7 @@ const AgencyLandingPage = () => {
 
             <a
               href="https://calendly.com/nj-troopod/troopod-demo"
+              target="_blank"
               className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-8 py-4 text-base font-medium hover:opacity-90 transition-opacity"
             >
               Go Live today

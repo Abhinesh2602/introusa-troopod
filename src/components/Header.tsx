@@ -75,6 +75,7 @@ const Header = () => {
           </Link>
           <a
             href="https://calendly.com/nj-troopod/troopod-demo"
+            target="_blank"
             className="hidden md:inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-2 text-sm font-medium hover:opacity-90 transition-opacity"
           >
             Book a Demo
@@ -145,6 +146,7 @@ const Header = () => {
             </Link>
             <a
               href="https://calendly.com/nj-troopod/troopod-demo"
+              target="_blank"
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-5 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
             >
