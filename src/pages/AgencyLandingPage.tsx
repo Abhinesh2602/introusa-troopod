@@ -9,14 +9,15 @@ import anomalyWebpage from "@/assets/webpages/anomaly-webpage-2.png";
 import flexproWebpage from "@/assets/webpages/flexpro-meals-webpage.png";
 import wondercowWebpage from "@/assets/webpages/wondercow-webpage.png";
 import ericAvatar from "@/assets/clients/martin-monroe.png";
+import shopifyLogo from "@/assets/shopify/shopify-logo.png";
 import ronakAvatar from "@/assets/clients/ronak-shah.png";
 import joshAvatar from "@/assets/clients/josh-pasour.png";
 
 const trustLogos = [
-  { name: "Martin Monroe", src: martinMonroeLogo, type: "image" as const, scale: "scale-[2.2] translate-y-1" },
-  { name: "NJRAMs", src: null, type: "njrams" as const },
   { name: "Obvi", src: obviLogo, type: "image" as const },
   { name: "Essor", src: essorLogo, type: "image" as const },
+  { name: "Martin Monroe", src: martinMonroeLogo, type: "image" as const, scale: "scale-[2.2] translate-y-1" },
+  { name: "NJRAMs", src: null, type: "njrams" as const },
 ];
 
 const problems = [
@@ -412,7 +413,7 @@ const AgencyLandingPage = () => {
       <Header />
       <main className="pt-16 overflow-x-clip">
         {/* Section 01 — Hero */}
-        <section className="section-padding text-center">
+        <section className="px-6 md:px-12 lg:px-24 pt-20 md:pt-28 lg:pt-16 pb-8 md:pb-10 text-center">
           <div className="max-w-6xl mx-auto flex flex-col items-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
               From design to live in{" "}
@@ -420,7 +421,13 @@ const AgencyLandingPage = () => {
             </h1>
 
             <p className="text-muted-foreground text-lg md:text-xl lg:text-2xl max-w-3xl mt-6">
-              Built for performance marketing agencies running high-velocity campaigns and constant creative testing
+              Built for{" "}
+              <img
+                src={shopifyLogo}
+                alt="Shopify"
+                className="inline-block h-[1em] align-[-0.15em] mx-1"
+              />{" "}
+              performance marketing agencies running high-velocity campaigns and constant creative testing
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 mt-8">
@@ -428,7 +435,7 @@ const AgencyLandingPage = () => {
                 href="https://calendly.com/nj-troopod/troopod-demo"
                 className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-8 py-4 text-base font-medium hover:opacity-90 transition-opacity"
               >
-                Go Live in 24 hrs
+                Book a Demo
               </a>
               <a
                 href="#how-it-works"
@@ -488,8 +495,77 @@ const AgencyLandingPage = () => {
           </div>
         </section>
 
-        {/* Section 02 — Problem */}
+        {/* Section 01b — Task Showcase (no title) */}
+        <section className="pt-2 pb-14 md:pt-4 md:pb-20 overflow-hidden">
+          <div>
+            <div className="flex gap-6 w-max animate-marquee-reverse">
+              {[...productCards, ...productCards, ...productCards, ...productCards].map((card, i) => {
+                const brandName = card.author.split(", ")[1];
+                const brandLogoMap: Record<string, string | null> = {
+                  "Obvi": obviLogo,
+                  "Martin Monroe": martinMonroeLogo,
+                  "NJRAMS": null,
+                };
+                const logoSrc = brandLogoMap[brandName];
+                return (
+                  <div
+                    key={`${card.domain}-${i}`}
+                    className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col flex-shrink-0 w-[300px] sm:w-[340px] md:w-[362px]"
+                  >
+                    <div className="w-full aspect-[16/10] bg-gradient-to-b from-secondary to-background overflow-hidden flex flex-col flex-shrink-0">
+                      <div className="flex items-center gap-1.5 px-4 py-3 border-b border-border/60 bg-background/40 backdrop-blur-sm flex-shrink-0">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+                        <div className="flex-1 flex justify-center">
+                          <span className="text-[10px] sm:text-[11px] text-muted-foreground font-mono tracking-wide bg-secondary/70 px-3 py-0.5 rounded-md">
+                            {card.domain}
+                          </span>
+                        </div>
+                        <span className="w-10" />
+                      </div>
+                      <div className="flex-1 overflow-hidden">
+                        <img
+                          src={card.image}
+                          alt={card.imageAlt}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                    </div>
+                    <div className="p-5 sm:p-6 flex flex-col flex-1">
+                      <h3 className="text-sm sm:text-base font-semibold text-primary leading-snug whitespace-nowrap">
+                        {card.title}
+                      </h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed mt-2">
+                        {card.description}
+                      </p>
+                      <div className="flex justify-end mt-3">
+                        <div className="flex-shrink-0 h-7 w-14 sm:h-8 sm:w-16 rounded-md bg-white flex items-center justify-center p-1.5 overflow-hidden">
+                          {logoSrc ? (
+                            <img
+                              src={logoSrc}
+                              alt={brandName}
+                              className={`max-w-full max-h-full object-contain ${brandName === "Martin Monroe" ? "scale-[2.2] translate-y-1" : ""}`}
+                            />
+                          ) : (
+                            <span className="font-mono font-bold tracking-wider flex items-baseline gap-0.5">
+                              <span className="text-[#1a1a2e]/60 text-[8px] tracking-[2px]">NJ</span>
+                              <span className="text-[#1a1a2e] text-sm">RAMS</span>
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
         <div className="w-full h-px bg-border" />
+
+        {/* Section 02 — Problem */}
         <section className="section-padding">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-center leading-tight tracking-tight">
@@ -844,7 +920,7 @@ const AgencyLandingPage = () => {
         <section className="section-padding text-center">
           <div className="max-w-6xl mx-auto">
             <p className="text-xl md:text-2xl lg:text-3xl font-medium leading-relaxed mb-4">
-              Send your brief. Go Live with your ideas today :)
+              Send your brief. Book a demo with your ideas today :)
             </p>
             <p className="text-muted-foreground text-sm md:text-base mb-10">
               No contracts. No onboarding delays. Just fast execution.
@@ -854,7 +930,7 @@ const AgencyLandingPage = () => {
               href="https://calendly.com/nj-troopod/troopod-demo"
               className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-8 py-4 text-base font-medium hover:opacity-90 transition-opacity"
             >
-              Go Live today
+              Book a Demo
             </a>
           </div>
         </section>
