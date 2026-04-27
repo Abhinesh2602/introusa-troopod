@@ -7,6 +7,7 @@ import ProblemSection from "@/components/ProblemSection";
 import OptionsSection from "@/components/OptionsSection";
 import AboutSection from "@/components/AboutSection";
 import SolutionsSection from "@/components/SolutionsSection";
+import ShipFasterSection from "@/components/ShipFasterSection";
 import CTASection from "@/components/CTASection";
 
 
@@ -37,6 +38,8 @@ const Index = () => {
         <AboutSection />
         <div className="w-full h-px bg-border" />
         <SolutionsSection />
+        <div className="w-full h-px bg-border" />
+        <ShipFasterSection />
         <div className="w-full h-px bg-border" />
         <CTASection />
       </main>
