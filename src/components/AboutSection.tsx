@@ -76,8 +76,6 @@ const AboutSection = () => {
             Compatible with Modern Commerce Platforms
           </p>
           <div className="relative md:hidden overflow-hidden">
-            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-8 bg-gradient-to-r from-background to-transparent" />
-            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-8 bg-gradient-to-l from-background to-transparent" />
             <div className="flex w-max gap-8 animate-marquee">
               {[...platformLogos, ...platformLogos].map((platform, index) => (
                 <div

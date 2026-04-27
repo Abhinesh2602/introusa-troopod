@@ -1,4 +1,5 @@
-import { User } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import jyotishkoImg from "@/assets/team/jyotishko.jpeg";
 import brendaImg from "@/assets/team/brenda.png";
@@ -6,37 +7,23 @@ import zviImg from "@/assets/team/zvi.png";
 import neerajImg from "@/assets/team/neeraj.jpeg";
 import vinitImg from "@/assets/team/vinit.jpeg";
 import rahulImg from "@/assets/team/rahul.jpeg";
-import ronakImg from "@/assets/team/ronak-shah.png";
-import karthikImg from "@/assets/team/karthik.jpeg";
+import ronakImg from "@/assets/team/ronakshah.jpg";
+import karthikImg from "@/assets/team/karthikmandaville.jpg";
 import seanImg from "@/assets/team/sean-simon.jpg";
 import amazonLogo from "@/assets/founderslander/logos/amazon.png";
 import shopifyLogo from "@/assets/platforms/shopify-plus-white.svg";
+import walmartLogo from "@/assets/platforms/walmart-canada-retail-company-logo-walmart-logo-8f2ef989c5129c69f5bbe3dd6ecfdf1d.png";
+import relayLogo from "@/assets/platforms/relay.png";
 
 type LeaderLogo =
   | { name: string; type: "image"; src: string; height: number; offsetY?: number; noFilter?: boolean }
   | { name: string; type: "text"; render: () => JSX.Element };
 
 const leaderLogos: LeaderLogo[] = [
-  { name: "Amazon", type: "image", src: amazonLogo, height: 44 },
-  {
-    name: "Walmart",
-    type: "text",
-    render: () => (
-      <span className="font-sans font-bold tracking-tight text-white text-3xl leading-none">
-        Walmart
-      </span>
-    ),
-  },
-  { name: "Shopify", type: "image", src: shopifyLogo, height: 36, noFilter: true },
-  {
-    name: "Relay Commerce",
-    type: "text",
-    render: () => (
-      <span className="font-sans font-semibold tracking-tight text-white text-3xl leading-none">
-        Relay Commerce
-      </span>
-    ),
-  },
+  { name: "Amazon", type: "image", src: amazonLogo, height: 56 },
+  { name: "Walmart", type: "image", src: walmartLogo, height: 48 },
+  { name: "Shopify", type: "image", src: shopifyLogo, height: 44, noFilter: true },
+  { name: "Relay Commerce", type: "image", src: relayLogo, height: 44, noFilter: true },
 ];
 
 type Member = {
@@ -59,13 +46,34 @@ const advisors: Member[] = [
   { id: 4, name: "Jyotishko Dutta", title: "Product Advisor", bio: "Digital Lead @ Shopify, Ex-Allbirds", photo: jyotishkoImg, objectPosition: "center 20%" },
   { id: 5, name: "Brenda Lando Fridman", title: "GTM Advisor", bio: "Partner Stage 2 Capital, GTM Fund", photo: brendaImg, objectPosition: "center 20%", scale: 1.075 },
   { id: 6, name: "Zvi Cole", title: "Product Advisor", bio: "Founder ZMG Advisors, Ex-Revlon, Nivea", photo: zviImg, objectPosition: "center 15%", scale: 1.175 },
-  { id: 7, name: "Ronak Shah", title: "Growth Advisor", bio: "Growth Advisor to 25+ DTC Brands", photo: ronakImg, objectPosition: "center 30%", scale: 1.05 },
-  { id: 8, name: "Karthik", title: "Advisor", bio: "CEO Springworks · AI Assessments (Goodfit)", photo: karthikImg, objectPosition: "center 25%", scale: 1.1 },
-  { id: 9, name: "Sean Simon", title: "Advisor", bio: "Co-Founder @ Blurbs & Cogent", photo: seanImg, objectPosition: "center 35%", scale: 1.0 },
+  { id: 7, name: "Ronak Shah", title: "Growth Advisor", bio: "Growth Advisor to 25+ DTC Brands", photo: ronakImg, objectPosition: "center 20%", scale: 1.0 },
+  { id: 8, name: "Karthik", title: "Advisor", bio: "CEO Springworks · AI Assessments (Goodfit)", photo: karthikImg, objectPosition: "center 15%", scale: 1.0 },
+  { id: 9, name: "Sean Simon", title: "Advisor", bio: "Co-Founder @ Blurbs & Cogent", photo: seanImg, objectPosition: "center 20%", scale: 1.0 },
 ];
 
-const MemberCard = ({ member, className }: { member: Member; className?: string }) => (
-  <div className={cn("rounded-xl border border-border bg-secondary/40 overflow-hidden flex flex-col", className)}>
+const MemberCard = ({
+  member,
+  className,
+  isActive,
+  isTransitioning = true,
+}: {
+  member: Member;
+  className?: string;
+  isActive?: boolean;
+  isTransitioning?: boolean;
+}) => (
+  <div
+    className={cn(
+      "rounded-xl bg-secondary/40 overflow-hidden flex flex-col h-full",
+      isTransitioning ? "transition-all duration-500" : "",
+      isActive === false
+        ? "opacity-40 scale-95 border border-border"
+        : isActive === true
+        ? "opacity-100 scale-100 border border-primary/20 shadow-[0_30px_90px_-20px_hsl(262_83%_58%/0.35),0_0_0_1px_hsl(262_83%_58%/0.08)]"
+        : "border border-border",
+      className,
+    )}
+  >
     <div className="aspect-[3/4] bg-secondary/60 flex items-center justify-center overflow-hidden">
       {member.photo ? (
         <img
@@ -88,6 +96,162 @@ const MemberCard = ({ member, className }: { member: Member; className?: string 
     </div>
   </div>
 );
+
+const ADVISOR_CARD_WIDTH = 283;
+const ADVISOR_CARD_GAP = 24;
+
+const AdvisorsCarousel = ({ advisors }: { advisors: Member[] }) => {
+  const total = advisors.length;
+  const offset = total;
+  const [current, setCurrent] = useState(offset);
+  const [isTransitioning, setIsTransitioning] = useState(true);
+
+  const prev = () => setCurrent((c) => Math.max(c - 1, offset - 1));
+  const next = () => setCurrent((c) => Math.min(c + 1, offset + total));
+
+  useEffect(() => {
+    if (current === offset - 1) {
+      const timer = window.setTimeout(() => {
+        setIsTransitioning(false);
+        setCurrent(offset + total - 1);
+      }, 500);
+      return () => window.clearTimeout(timer);
+    }
+    if (current === offset + total) {
+      const timer = window.setTimeout(() => {
+        setIsTransitioning(false);
+        setCurrent(offset);
+      }, 500);
+      return () => window.clearTimeout(timer);
+    }
+  }, [current, offset, total]);
+
+  useEffect(() => {
+    if (!isTransitioning) {
+      const frame = window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => setIsTransitioning(true));
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [isTransitioning]);
+
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const mouseStartX = useRef<number | null>(null);
+  const mouseStartY = useRef<number | null>(null);
+  const swiped = useRef(false);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+    swiped.current = false;
+  };
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null || swiped.current) return;
+    const dx = e.touches[0].clientX - touchStartX.current;
+    const dy = e.touches[0].clientY - touchStartY.current;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      swiped.current = true;
+      if (dx < 0) next();
+      else prev();
+    }
+  };
+  const handleTouchEnd = () => {
+    touchStartX.current = null;
+    touchStartY.current = null;
+  };
+  const handleMouseDown = (e: React.MouseEvent) => {
+    mouseStartX.current = e.clientX;
+    mouseStartY.current = e.clientY;
+    swiped.current = false;
+  };
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (mouseStartX.current === null || mouseStartY.current === null || swiped.current) return;
+    const dx = e.clientX - mouseStartX.current;
+    const dy = e.clientY - mouseStartY.current;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      swiped.current = true;
+      if (dx < 0) next();
+      else prev();
+    }
+  };
+  const handleMouseUp = () => {
+    mouseStartX.current = null;
+    mouseStartY.current = null;
+  };
+
+  const items = [...advisors, ...advisors, ...advisors];
+  const getTransform = () =>
+    `translateX(calc(50% - ${current * (ADVISOR_CARD_WIDTH + ADVISOR_CARD_GAP) + ADVISOR_CARD_WIDTH / 2}px))`;
+  const getRealIndex = (i: number) => ((i % total) + total) % total;
+  const activeIndex = getRealIndex(current - offset);
+
+  return (
+    <div
+      className="select-none cursor-grab active:cursor-grabbing overflow-x-clip max-w-[897px] mx-auto"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      onMouseDown={handleMouseDown}
+      onMouseMove={handleMouseMove}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseUp}
+    >
+      <div
+        className={cn(
+          "flex items-stretch",
+          isTransitioning ? "transition-transform duration-500 ease-in-out" : "",
+        )}
+        style={{ gap: `${ADVISOR_CARD_GAP}px`, transform: getTransform() }}
+      >
+        {items.map((member, i) => {
+          const isActive = i === current;
+          return (
+            <div key={i} className="flex-shrink-0 self-stretch" style={{ width: ADVISOR_CARD_WIDTH }}>
+              <MemberCard member={member} isActive={isActive} isTransitioning={isTransitioning} />
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center justify-center gap-5 sm:gap-6 mt-10">
+        <button
+          onClick={prev}
+          aria-label="Previous"
+          className="w-11 h-11 rounded-full border border-border/80 bg-card/40 backdrop-blur-sm flex items-center justify-center hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all"
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+        <div className="flex items-center gap-2">
+          {advisors.map((_, i) => {
+            const isActiveDot = activeIndex === i;
+            return (
+              <button
+                key={i}
+                onClick={() => {
+                  setIsTransitioning(true);
+                  setCurrent(offset + i);
+                }}
+                aria-label={`Go to advisor ${i + 1}`}
+                className={cn(
+                  "h-1.5 rounded-full transition-all duration-300",
+                  isActiveDot ? "w-8 bg-primary" : "w-1.5 bg-border hover:bg-muted-foreground/60",
+                )}
+              />
+            );
+          })}
+        </div>
+        <button
+          onClick={next}
+          aria-label="Next"
+          className="w-11 h-11 rounded-full border border-border/80 bg-card/40 backdrop-blur-sm flex items-center justify-center hover:border-primary/50 hover:bg-primary/5 hover:text-primary transition-all"
+        >
+          <ArrowRight className="w-5 h-5" />
+        </button>
+      </div>
+    </div>
+  );
+};
 
 type TeamSectionProps = {
   maxMembers?: number;
@@ -129,17 +293,9 @@ const TeamSection = ({ maxMembers, className, headingClassName }: TeamSectionPro
             </div>
           </div>
 
-          {/* Desktop: full-width marquee, scrolling right */}
-          <div className="hidden md:block -mx-6 md:-mx-12 lg:-mx-24 mt-12 lg:mt-16 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="flex gap-6 w-max animate-marquee-reverse">
-              {[...visibleAdvisors, ...visibleAdvisors, ...visibleAdvisors, ...visibleAdvisors].map((member, i) => (
-                <MemberCard
-                  key={`${member.id}-${i}`}
-                  member={member}
-                  className="w-72 shrink-0"
-                />
-              ))}
-            </div>
+          {/* Desktop: ShipFaster-style carousel with active/dim, arrows + dots */}
+          <div className="hidden md:block mt-12 lg:mt-16">
+            <AdvisorsCarousel advisors={visibleAdvisors} />
           </div>
         </>
       )}
@@ -156,13 +312,11 @@ const TeamSection = ({ maxMembers, className, headingClassName }: TeamSectionPro
             Backed by Leaders from
           </p>
           <div className="relative md:hidden overflow-hidden">
-            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-8 bg-gradient-to-r from-background to-transparent" />
-            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-8 bg-gradient-to-l from-background to-transparent" />
-            <div className="flex w-max gap-10 animate-marquee">
+            <div className="flex w-max gap-6 animate-marquee">
               {[...leaderLogos, ...leaderLogos].map((logo, index) => (
                 <div
                   key={`${logo.name}-${index}`}
-                  className="flex h-12 min-w-[140px] items-center justify-center overflow-hidden"
+                  className="flex h-16 min-w-[120px] items-center justify-center overflow-hidden"
                 >
                   {logo.type === "image" ? (
                     <img
@@ -178,9 +332,9 @@ const TeamSection = ({ maxMembers, className, headingClassName }: TeamSectionPro
               ))}
             </div>
           </div>
-          <div className="hidden md:flex md:flex-wrap md:justify-around gap-8 items-center w-full">
+          <div className="hidden md:flex md:flex-wrap md:justify-center gap-x-16 gap-y-6 items-center w-full">
             {leaderLogos.map((logo) => (
-              <div key={logo.name} className="flex h-12 items-center justify-center overflow-hidden">
+              <div key={logo.name} className="flex h-16 items-center justify-center overflow-hidden">
                 {logo.type === "image" ? (
                   <img
                     src={logo.src}

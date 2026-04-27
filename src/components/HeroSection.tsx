@@ -70,7 +70,7 @@ const HeroSection = () => {
         </p>
       </div>
 
-      <div className="-mx-6 md:-mx-12 lg:-mx-24 mt-10 md:mt-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      <div className="-mx-6 md:-mx-12 lg:-mx-24 mt-10 md:mt-14 overflow-hidden">
         <div className="flex gap-6 w-max animate-marquee">
           {[...trustLogos, ...trustLogos, ...trustLogos, ...trustLogos].map((logo, i) => (
             <div key={`${logo.name}-${i}`} className="flex-shrink-0">

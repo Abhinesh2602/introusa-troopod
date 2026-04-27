@@ -1,36 +1,25 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, ImageIcon, Quote } from "lucide-react";
 import primalWebpage from "@/assets/webpages/8primal-webpage.png";
 import anomalyWebpage from "@/assets/webpages/anomaly-webpage-2.png";
-import flexproWebpage from "@/assets/webpages/flexpro-meals-webpage.png";
-import wondercowWebpage from "@/assets/webpages/wondercow-webpage.png";
 import ericAvatar from "@/assets/clients/martin-monroe.png";
 import ronakAvatar from "@/assets/clients/ronak-shah.png";
-import joshAvatar from "@/assets/clients/josh-pasour.png";
+import jayanthAvatar from "@/assets/clients/jayanth-r-bsc.jpg";
+import anuragPhoto from "@/assets/team/anurag.jpg";
+import swatiPhoto from "@/assets/team/swati.jpg";
 
-const productCards = [
-  {
-    image: anomalyWebpage,
-    imageAlt: "Anomaly landing page",
-    domain: "tryanomaly.com",
-    title: "Idea → Dev in 48 hours",
-    description: "From concept to a fully functional page, ready to launch",
-    quote:
-      "We went from idea to a fully functional page in under 48 hours, something that would normally take weeks, if not months.",
-    author: "Ronak Shah, Obvi",
-    avatar: ronakAvatar,
-  },
-  {
-    image: flexproWebpage,
-    imageAlt: "FlexPro Meals landing page",
-    domain: "flexpromeals.com",
-    title: "Manus → Dev in 24 hours",
-    description: "From Manus to a fully functional page, ready to go live",
-    quote:
-      "We asked if they could take a design from Manus to live, and they delivered it quickly, without any friction. It shows the adaptability of the team.",
-    author: "Eric Vaughn, Martin Monroe",
-    avatar: ericAvatar,
-  },
+type ProductCard = {
+  image?: string;
+  imageAlt?: string;
+  domain: string;
+  title: string;
+  description: string;
+  quote?: string;
+  author?: string;
+  avatar?: string;
+};
+
+const productCards: ProductCard[] = [
   {
     image: primalWebpage,
     imageAlt: "8Primal landing page",
@@ -43,15 +32,51 @@ const productCards = [
     avatar: ericAvatar,
   },
   {
-    image: wondercowWebpage,
-    imageAlt: "Wondercow landing page",
-    domain: "wondercow.com",
-    title: "Idea → Design in 24 hours",
-    description: "From brief to final landing page design, with minimal to-and-fros",
+    image: anomalyWebpage,
+    imageAlt: "Anomaly landing page",
+    domain: "tryanomaly.com",
+    title: "Idea → Dev in 48 hours",
+    description: "From concept to a fully functional page, ready to launch",
     quote:
-      "We shared minimal context, and Troopod delivered a complete landing page design within 24 hours, with almost no back-and-forth. The speed was impressive.",
-    author: "Josh Pasour, NJRAMS",
-    avatar: joshAvatar,
+      "We went from idea to a fully functional page in under 48 hours, something that would normally take weeks, if not months.",
+    author: "Ronak Shah, Obvi",
+    avatar: ronakAvatar,
+  },
+  {
+    domain: "bombayshavingcompany.com",
+    title: "1.5X conversion in 30 days",
+    description:
+      "Bridged the ad-to-page gap with a shoppable video feed and scroll-triggered parallax that mirrored the discovery experience.",
+    quote:
+      "Troopod significantly boosted sales for one of our SKUs, prompting us to expand Troopod to more SKUs. Their end-to-end ownership of everything from strategy, content transformation & execution helped us rapidly scale to more SKUs with Zero effort, resulting in 2X increment in conversion rate across all SKUs within a month.",
+    author: "Jayanth R, Bombay Shaving",
+    avatar: jayanthAvatar,
+  },
+  {
+    domain: "damensch.com",
+    title: "179% conversion uplift",
+    description:
+      "Revamped the catalog and deployed Troopod's conversion stack — TrooFeed, TrooReview, TrooCart — driving stronger buying intent.",
+    quote:
+      "After evaluating various options and even considering in-house development, choosing Troopod was an obvious choice. Their robust technology and proven expertise in driving tangible results truly set them apart.",
+    author: "Anurag Sahoo, Damensch",
+    avatar: anuragPhoto,
+  },
+  {
+    domain: "nabhisutra.com",
+    title: "3X faster website execution",
+    description:
+      "Centralized website ownership — banner and offer rollouts, Shopify setup, and rapid landing-page refinements during sale periods.",
+    quote:
+      "Their proactive approach has made the site faster, more reliable, and easier to scale, while letting us focus on the business instead of tech issues.",
+    author: "Swati, Nabhisutra",
+    avatar: swatiPhoto,
+  },
+  {
+    domain: "neeshperfumes.com",
+    title: "2X faster website performance",
+    description:
+      "Performance agent fixed technical issues and continuously stabilized site speed across every change, in a single day.",
   },
 ];
 
@@ -223,12 +248,19 @@ const ShipFasterSection = () => {
                       <span className="w-10" />
                     </div>
                     <div className="flex-1 overflow-hidden">
-                      <img
-                        src={card.image}
-                        alt={card.imageAlt}
-                        className="w-full h-full object-cover object-top"
-                        loading="lazy"
-                      />
+                      {card.image ? (
+                        <img
+                          src={card.image}
+                          alt={card.imageAlt}
+                          className="w-full h-full object-cover object-top"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-secondary/40 to-background text-muted-foreground/50">
+                          <ImageIcon className="w-8 h-8" />
+                          <span className="text-[11px] uppercase tracking-widest">Coming soon</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                   <div className="p-6 sm:p-7 space-y-5 flex flex-col flex-1">
